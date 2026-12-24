@@ -7,7 +7,12 @@
 <p align="center">Instant replay for audio on Windows 11</p>
 
 <p align="center">
-  <a href="https://github.com/AlbertoLinde/audio-back/releases"><b>Download for Windows 11</b></a>
+  <a href="https://github.com/AlbertoLinde/audio-back/releases/latest/download/AudioBack-Setup-x64.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows%2011-.exe-2563eb?style=for-the-badge" alt="Download AudioBack-Setup-x64.exe for Windows 11" height="44"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/AlbertoLinde/audio-back/releases/latest/download/AudioBack-Portable-x64.zip">Portable ZIP</a> ·
+  <a href="https://github.com/AlbertoLinde/audio-back/releases/latest">Release notes and SHA-256</a>
 </p>
 
 <p align="center">

@@ -34,7 +34,6 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create $env:GITHUB_REF_NAME
-          artifacts/AudioBack-Setup-x64.exe artifacts/AudioBack-Portable-x64.zip artifacts/SHA256SUMS.txt
-          --title "Audio Back $env:GITHUB_REF_NAME" --notes-file docs/release-notes.md --prerelease
+        run: |
+          ./scripts/release-notes.ps1 -Tag $env:GITHUB_REF_NAME -Checksums artifacts/SHA256SUMS.txt -Output artifacts/release-notes.md
+          gh release create $env:GITHUB_REF_NAME artifacts/AudioBack-Setup-x64.exe artifacts/AudioBack-Portable-x64.zip artifacts/SHA256SUMS.txt --title "Audio Back $env:GITHUB_REF_NAME" --notes-file artifacts/release-notes.md

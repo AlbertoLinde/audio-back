@@ -1,22 +1,25 @@
-Early preview of Audio Back: instant replay for audio on Windows 11.
+Instant replay for audio on Windows 11. Free, open source and fully local. Early preview.
 
-**Download `AudioBack-Setup-x64.exe`** (installs for your user, no administrator rights),
-or `AudioBack-Portable-x64.zip` to run it without installing.
+## What's new in 0.1.1
 
-**These files are not digitally signed yet**, so Windows SmartScreen shows "Windows
+- Waveforms and level meters move smoothly.
+- The app checks for a new version at startup and once a day, and you can turn that off.
+- Coming from 0.1.0, install this one by hand: that version cannot check for updates.
+
+## What it does
+
+- Keeps the last minutes of your microphone and system audio in memory.
+- Saves them with a shortcut as MP3, FLAC or WAV.
+- Can start with Windows and listen from the tray.
+- Not yet: editor and library.
+
+## Before you install
+
+These files are **not digitally signed yet**, so Windows SmartScreen shows "Windows
 protected your PC". Choose *More info > Run anyway* only if you downloaded the file from
-this page. You can check it against `SHA256SUMS.txt` with `Get-FileHash <file>`.
+this page.
 
-Works: microphone and system audio capture, rolling buffer, global shortcut, MP3, FLAC
-and WAV, start with Windows. Not yet: editor, library.
-
-New in 0.1.1: smoother waveforms and level meters, and an update check at startup and
-once a day that you can turn off. Coming from 0.1.0, install this one by hand: that
-version cannot check for updates.
-
-## Code signing policy
-
-See the [code signing policy](https://github.com/AlbertoLinde/audio-back#code-signing-policy)
-and [privacy policy](https://github.com/AlbertoLinde/audio-back/blob/main/PRIVACY.md).
-The project is applying for free code signing by SignPath.io with a certificate by
-SignPath Foundation.
+The [code signing policy](https://github.com/AlbertoLinde/audio-back#code-signing-policy)
+and [privacy policy](https://github.com/AlbertoLinde/audio-back/blob/main/PRIVACY.md)
+explain how releases are made and what the app sends. The project is applying for free
+code signing by SignPath.io with a certificate by SignPath Foundation.
