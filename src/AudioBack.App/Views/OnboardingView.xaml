@@ -1,25 +1,54 @@
 <UserControl x:Class="AudioBack.App.Views.OnboardingView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="KeyCap" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1,1,1,4" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="MinWidth" Value="56" />
+        </Style>
+    </UserControl.Resources>
     <Grid Background="{ThemeResource BgBrush}">
-        <Border MaxWidth="520" Margin="24" Padding="28" VerticalAlignment="Center" CornerRadius="10"
-                Background="{ThemeResource PanelBrush}" BorderBrush="{ThemeResource LineBrush}" BorderThickness="1">
-            <StackPanel Spacing="14">
-                <TextBlock x:Uid="OnboardingTitle" FontSize="28" LineHeight="36" FontWeight="SemiBold" TextWrapping="Wrap" />
-                <TextBlock x:Uid="OnboardingText" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
-                <Border Padding="16" CornerRadius="8" Background="{ThemeResource RaiseBrush}">
-                    <TextBlock x:Name="ShortcutText" FontSize="28" LineHeight="36" FontWeight="SemiBold"
-                               HorizontalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
-                </Border>
-                <TextBlock x:Uid="OnboardingHint" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
-                <TextBlock x:Name="ErrorText" Foreground="{ThemeResource WarnBrush}" TextWrapping="Wrap" />
-                <CheckBox x:Uid="StartupCheck" x:Name="StartupCheck" />
-                <Grid>
-                    <Button x:Uid="OnboardingSkip" Click="OnSkip" Height="40" />
-                    <Button x:Uid="OnboardingAccept" x:Name="Accept" Click="OnAccept" Height="40" HorizontalAlignment="Right"
-                            Style="{ThemeResource AccentButtonStyle}" />
-                </Grid>
-            </StackPanel>
-        </Border>
+        <ScrollViewer>
+            <Border x:Name="Card" MaxWidth="520" Margin="24" Padding="28" VerticalAlignment="Center" CornerRadius="10"
+                    Background="{ThemeResource PanelBrush}" BorderBrush="{ThemeResource LineBrush}" BorderThickness="1">
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="CardShift" />
+                </Border.RenderTransform>
+                <StackPanel Spacing="14">
+                    <TextBlock x:Uid="OnboardingTitle" FontSize="28" LineHeight="36" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock x:Uid="OnboardingText" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
+                    <Grid MinHeight="96">
+                        <Border x:Name="Pulse" CornerRadius="8" BorderThickness="2" BorderBrush="{ThemeResource AccentBrush}" Opacity="0.3" />
+                        <Border x:Name="KeyHost" Margin="4" Padding="12" CornerRadius="6" Background="{ThemeResource RaiseBrush}"
+                                AutomationProperties.LiveSetting="Polite">
+                            <StackPanel x:Name="Keys" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <TextBlock x:Uid="OnboardingHint" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="ErrorText" Foreground="{ThemeResource WarnBrush}" TextWrapping="Wrap" />
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock x:Uid="OnboardingFolder" Foreground="{ThemeResource SubBrush}" />
+                            <TextBlock x:Name="FolderText" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button x:Uid="FolderButton" Grid.Column="1" Click="OnChangeFolder" VerticalAlignment="Bottom" />
+                    </Grid>
+                    <CheckBox x:Uid="StartupCheck" x:Name="StartupCheck" />
+                    <Grid>
+                        <Button x:Uid="OnboardingSkip" Click="OnSkip" Height="40" />
+                        <Button x:Uid="OnboardingAccept" x:Name="Accept" Click="OnAccept" Height="40" HorizontalAlignment="Right"
+                                Style="{ThemeResource AccentButtonStyle}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
     </Grid>
 </UserControl>

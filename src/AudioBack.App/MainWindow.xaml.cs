@@ -82,8 +82,12 @@ public sealed partial class MainWindow : Window
         NavListen.IsEnabled = NavSettings.IsEnabled = false;
         Dashboard.Visibility = Visibility.Collapsed;
         Onboarding.TrySetHotkey = _shell.SetHotkey;
-        Onboarding.Finished += (shortcut, startWithWindows) =>
+        Onboarding.WindowHandle = _handle;
+        Onboarding.Finished += (shortcut, startWithWindows, folder) =>
         {
+            _audio.Update(_audio.Settings with { OutputDirectory = folder });
+            SettingsPage.RefreshFolder();
+            _model.RefreshClips();
             Services.Startup.Set(startWithWindows);
             SettingsPage.RefreshStartup();
             _audio.Update(_audio.Settings with { Shortcut = shortcut, OnboardingDone = true });
@@ -91,7 +95,7 @@ public sealed partial class MainWindow : Window
             NavListen.IsEnabled = NavSettings.IsEnabled = true;
             Navigate(settings: false);
         };
-        Onboarding.Begin(_audio.Settings.Shortcut);
+        Onboarding.Begin(_audio.Settings);
     }
 
     private bool IsOnScreen => AppWindow.IsVisible

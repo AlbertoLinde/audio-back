@@ -71,6 +71,8 @@ public sealed partial class SettingsView : UserControl
         ShowSize();
     }
 
+    public void RefreshFolder() => ShowFolder();
+
     public void RefreshStartup()
     {
         _loading = true;
