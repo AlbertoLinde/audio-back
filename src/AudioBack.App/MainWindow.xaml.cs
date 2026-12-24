@@ -48,7 +48,8 @@ public sealed partial class MainWindow : Window
         SettingsPage.SettingsChanged += ApplySettings;
         ApplySettings();
         Root.ActualThemeChanged += (_, _) => ApplyCaptionColors();
-        if (!_shell.SetHotkey(_audio.Settings.Shortcut)) _model.Notice = Text.Get("ShortcutTaken");
+        if (!_audio.Settings.OnboardingDone) StartOnboarding();
+        else if (!_shell.SetHotkey(_audio.Settings.Shortcut)) _model.Notice = Text.Get("ShortcutTaken");
 
         RefreshDevices();
         _model.RefreshClips();
@@ -61,6 +62,36 @@ public sealed partial class MainWindow : Window
             (_, _) => DispatcherQueue.TryEnqueue(Show), null, Timeout.Infinite, false);
         AppWindow.Changed += OnWindowChanged;
         Closed += OnClosed;
+    }
+
+    /// <summary>Launch at sign-in: capture without showing a window.</summary>
+    public void StartInBackground()
+    {
+        // The first run still needs an answer.
+        if (!_audio.Settings.OnboardingDone) Activate();
+        else if (!_audio.Settings.MinimizeToTray && AppWindow.Presenter is OverlappedPresenter presenter)
+        {
+            Activate();
+            presenter.Minimize();
+        }
+    }
+
+    private void StartOnboarding()
+    {
+        // Nothing behind the overlay can be reached until a choice is made.
+        NavListen.IsEnabled = NavSettings.IsEnabled = false;
+        Dashboard.Visibility = Visibility.Collapsed;
+        Onboarding.TrySetHotkey = _shell.SetHotkey;
+        Onboarding.Finished += (shortcut, startWithWindows) =>
+        {
+            Services.Startup.Set(startWithWindows);
+            SettingsPage.RefreshStartup();
+            _audio.Update(_audio.Settings with { Shortcut = shortcut, OnboardingDone = true });
+            SettingsPage.RefreshShortcut();
+            NavListen.IsEnabled = NavSettings.IsEnabled = true;
+            Navigate(settings: false);
+        };
+        Onboarding.Begin(_audio.Settings.Shortcut);
     }
 
     private bool IsOnScreen => AppWindow.IsVisible

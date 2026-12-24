@@ -45,3 +45,24 @@ public class AppSupportTests
         Assert.True(new Hotkey(HotkeyModifiers.Control | HotkeyModifiers.Alt, 'R').IsValid);
     }
 }
+
+public class ShortcutSettingsTests
+{
+    [Fact]
+    public void Having_no_shortcut_is_remembered()
+    {
+        string path = Path.GetTempFileName();
+        try
+        {
+            new Settings { Shortcut = Hotkey.None, OnboardingDone = true }.Save(path);
+            var loaded = Settings.Load(path);
+            Assert.Equal(Hotkey.None, loaded.Shortcut);
+            Assert.True(loaded.OnboardingDone);
+            Assert.Empty(loaded.Shortcut.Parts);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+}

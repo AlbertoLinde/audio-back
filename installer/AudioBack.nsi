@@ -59,6 +59,7 @@ Section "un.Application" UnApp
   Delete "$SMPROGRAMS\${NAME}.lnk"
   Delete "$DESKTOP\${NAME}.lnk"
   DeleteRegKey HKCU "${UNINSTALL_KEY}"
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${NAME}"
   ; Only remove a folder that really is an installation of this app.
   IfFileExists "$INSTDIR\AudioBack.exe" 0 +2
     RMDir /r "$INSTDIR"

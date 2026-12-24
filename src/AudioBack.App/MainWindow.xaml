@@ -19,5 +19,6 @@
         </Grid>
         <views:DashboardView x:Name="Dashboard" Grid.Row="1" />
         <views:SettingsView x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" />
+        <views:OnboardingView x:Name="Onboarding" Grid.Row="1" Visibility="Collapsed" />
     </Grid>
 </Window>

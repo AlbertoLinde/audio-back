@@ -2,14 +2,12 @@ using AudioBack.App.Services;
 using AudioBack.Core.Audio;
 using AudioBack.Core.Configuration;
 using AudioBack.Core.Export;
-using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Windows.Storage.Pickers;
 using Windows.System;
-using Windows.UI.Core;
 
 namespace AudioBack.App.Views;
 
@@ -65,11 +63,26 @@ public sealed partial class SettingsView : UserControl
         Quality.SelectedIndex = AudioFileFormats.Mp3Bitrates.ToList().IndexOf(audio.Settings.Mp3Kbps);
         Theme.SelectedIndex = (int)audio.Settings.Theme;
         TraySwitch.IsOn = audio.Settings.MinimizeToTray;
+        StartupSwitch.IsOn = Startup.IsEnabled;
         _loading = false;
         ShowBuffer();
         ShowShortcut();
         ShowFolder();
         ShowSize();
+    }
+
+    public void RefreshStartup()
+    {
+        _loading = true;
+        StartupSwitch.IsOn = Startup.IsEnabled;
+        _loading = false;
+    }
+
+    private void OnStartupToggled(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        Startup.Set(StartupSwitch.IsOn);
+        RefreshStartup();
     }
 
     private static double Megabytes(int seconds) => Math.Round(seconds * (double)Internal.BytesPerSecond / 1e6, 1);
@@ -129,7 +142,8 @@ public sealed partial class SettingsView : UserControl
 
     private void ShowShortcut()
     {
-        ShortcutText.Text = _waiting ? Text.Get("ShortcutPrompt") : string.Join(" + ", _audio.Settings.Shortcut.Parts);
+        ShortcutText.Text = _waiting ? Text.Get("ShortcutPrompt") : ShortcutInput.Describe(_audio.Settings.Shortcut);
+        RemoveShortcut.IsEnabled = !_waiting && _audio.Settings.Shortcut != Hotkey.None;
         ChangeShortcut.Content = Text.Get(_waiting ? "Cancel" : "Change");
     }
 
@@ -145,6 +159,10 @@ public sealed partial class SettingsView : UserControl
             ShowShortcut();
         }
     }
+
+    private void OnRemoveShortcut(object sender, RoutedEventArgs e) => StopWaiting(Hotkey.None);
+
+    public void RefreshShortcut() => ShowShortcut();
 
     public void CancelShortcutCapture()
     {
@@ -177,21 +195,11 @@ public sealed partial class SettingsView : UserControl
             return;
         }
 
-        if (e.Key is VirtualKey.Control or VirtualKey.Shift or VirtualKey.Menu or VirtualKey.LeftWindows or VirtualKey.RightWindows) return;
-
-        var modifiers = HotkeyModifiers.None;
-        if (IsDown(VirtualKey.Control)) modifiers |= HotkeyModifiers.Control;
-        if (IsDown(VirtualKey.Shift)) modifiers |= HotkeyModifiers.Shift;
-        if (IsDown(VirtualKey.Menu)) modifiers |= HotkeyModifiers.Alt;
-        if (IsDown(VirtualKey.LeftWindows) || IsDown(VirtualKey.RightWindows)) modifiers |= HotkeyModifiers.Windows;
-
-        var shortcut = new Hotkey(modifiers, (int)e.Key);
+        if (ShortcutInput.Read(e) is not { } shortcut) return;
         if (shortcut.IsValid) StopWaiting(shortcut);
         else ShortcutError.Text = Text.Get("ShortcutInvalid");
     }
 
-    private static bool IsDown(VirtualKey key) =>
-        InputKeyboardSource.GetKeyStateForCurrentThread(key).HasFlag(CoreVirtualKeyStates.Down);
 
     private void ShowFolder() => Folder.Text = ClipSaver.Directory(_audio.Settings);
 

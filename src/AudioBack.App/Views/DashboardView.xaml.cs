@@ -46,7 +46,7 @@ public sealed partial class DashboardView : UserControl
         }).Background;
         Dot.Stroke = color;
         Dot.Fill = Model.State is CaptureState.Listening or CaptureState.Unavailable ? color : null;
-        ShortcutText.Text = string.Join(" + ", _audio.Settings.Shortcut.Parts);
+        ShortcutText.Text = ShortcutInput.Describe(_audio.Settings.Shortcut);
         NoClips.Visibility = Model.Recent.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 

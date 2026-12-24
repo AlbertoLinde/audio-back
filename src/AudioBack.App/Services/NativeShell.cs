@@ -36,6 +36,7 @@ internal sealed class NativeShell : IDisposable
     public bool SetHotkey(Hotkey hotkey)
     {
         UnregisterHotKey(_window, HotkeyId);
+        if (hotkey == Hotkey.None) return true;
         const int noRepeat = 0x4000;
         return RegisterHotKey(_window, HotkeyId, (int)hotkey.Modifiers | noRepeat, hotkey.VirtualKey);
     }

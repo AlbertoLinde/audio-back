@@ -89,4 +89,13 @@
   <data name="ThemeLight.Content" xml:space="preserve"><value>Light</value></data>
   <data name="ThemeDark.Content" xml:space="preserve"><value>Dark</value></data>
   <data name="TraySwitch.Header" xml:space="preserve"><value>Keep listening in the system tray when minimized</value></data>
+  <data name="NoShortcut" xml:space="preserve"><value>No shortcut</value></data>
+  <data name="RemoveButton.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="OnboardingTitle.Text" xml:space="preserve"><value>Choose your shortcut</value></data>
+  <data name="OnboardingText.Text" xml:space="preserve"><value>Press it from any app, even a game, to save what just happened. Audio Back is already listening and keeps the audio in memory only.</value></data>
+  <data name="OnboardingHint.Text" xml:space="preserve"><value>Press the keys you want, such as Ctrl + Alt + R or F8.</value></data>
+  <data name="OnboardingSkip.Content" xml:space="preserve"><value>No shortcut</value></data>
+  <data name="OnboardingAccept.Content" xml:space="preserve"><value>Use this shortcut</value></data>
+  <data name="StartupCheck.Content" xml:space="preserve"><value>Start with Windows, so it is always ready</value></data>
+  <data name="StartupSwitch.Header" xml:space="preserve"><value>Start with Windows and listen from the system tray</value></data>
 </root>

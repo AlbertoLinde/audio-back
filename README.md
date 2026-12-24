@@ -24,7 +24,7 @@ fully local.
 
 - Microphone and system audio on separate, synchronized tracks
 - Rolling buffer from 15 seconds to 120 minutes, in memory only
-- Global shortcut, `Ctrl` + `Shift` + `F9` by default, which saves the buffer
+- Optional global shortcut, chosen on first run, which saves the buffer
 - Save as MP3 (128 to 320 kbps), FLAC or WAV: combined, one track, or separate files
 - Live waveforms and levels, tray icon, single instance
 - Light and dark themes that follow Windows

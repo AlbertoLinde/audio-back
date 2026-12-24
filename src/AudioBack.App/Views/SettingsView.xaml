@@ -40,7 +40,10 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock x:Uid="ShortcutLabel" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1" x:Name="ShortcutText" VerticalAlignment="Center" FontWeight="SemiBold" />
-                        <Button Grid.Column="2" x:Name="ChangeShortcut" Click="OnChangeShortcut" />
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="ChangeShortcut" Click="OnChangeShortcut" />
+                            <Button x:Uid="RemoveButton" x:Name="RemoveShortcut" Click="OnRemoveShortcut" />
+                        </StackPanel>
                     </Grid>
                     <TextBlock x:Uid="ShortcutHint" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
                     <TextBlock x:Name="ShortcutError" Foreground="{ThemeResource WarnBrush}" TextWrapping="Wrap" />
@@ -88,6 +91,7 @@
                         <ComboBoxItem x:Uid="ThemeDark" />
                     </ComboBox>
                     <ToggleSwitch x:Uid="TraySwitch" x:Name="TraySwitch" Toggled="OnTrayToggled" />
+                    <ToggleSwitch x:Uid="StartupSwitch" x:Name="StartupSwitch" Toggled="OnStartupToggled" />
                 </StackPanel>
             </Border>
         </StackPanel>

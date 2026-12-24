@@ -33,6 +33,7 @@ public sealed record Settings
 
     public Hotkey Shortcut { get; init; } = Hotkey.Default;
     public AppTheme Theme { get; init; } = AppTheme.System;
+    public bool OnboardingDone { get; init; }
     public bool MinimizeToTray { get; init; } = true;
 
     public static string DefaultPath => Path.Combine(
@@ -50,7 +51,7 @@ public sealed record Settings
                 BufferSeconds = (int)seconds,
                 Format = Enum.IsDefined(settings.Format) ? settings.Format : AudioFileFormat.Mp3,
                 Mp3Kbps = AudioFileFormats.Mp3Bitrates.Contains(settings.Mp3Kbps) ? settings.Mp3Kbps : 192,
-                Shortcut = settings.Shortcut is { IsValid: true } shortcut ? shortcut : Hotkey.Default,
+                Shortcut = settings.Shortcut is { } shortcut && (shortcut.IsValid || shortcut == Hotkey.None) ? shortcut : Hotkey.Default,
             };
         }
         catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
