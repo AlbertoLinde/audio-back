@@ -36,6 +36,9 @@ public sealed record Settings
     public bool OnboardingDone { get; init; }
     public bool MinimizeToTray { get; init; } = true;
 
+    /// <summary>Ask GitHub at startup and once a day whether there is a newer version.</summary>
+    public bool CheckForUpdates { get; init; } = true;
+
     public static string DefaultPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppInfo.Name, "settings.json");
 

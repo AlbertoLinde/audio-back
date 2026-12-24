@@ -10,6 +10,10 @@ this page. You can check it against `SHA256SUMS.txt` with `Get-FileHash <file>`.
 Works: microphone and system audio capture, rolling buffer, global shortcut, MP3, FLAC
 and WAV, start with Windows. Not yet: editor, library.
 
+New in 0.1.1: smoother waveforms and level meters, and an update check at startup and
+once a day that you can turn off. Coming from 0.1.0, install this one by hand: that
+version cannot check for updates.
+
 ## Code signing policy
 
 See the [code signing policy](https://github.com/AlbertoLinde/audio-back#code-signing-policy)

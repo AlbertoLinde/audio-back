@@ -39,11 +39,11 @@ public sealed partial class SourceLane : UserControl
     public void Refresh(bool paused, bool visible)
     {
         Wave.Push(Model.Refresh(paused));
+        Wave.Running = visible;
         if (!visible) return;
         Retry.Visibility = Model.Lost ? Visibility.Visible : Visibility.Collapsed;
         Wave.Opacity = Model.Message.Length > 0 ? 0 : paused ? 0.4 : 1;
         MeterFill.Height = Model.Meter * 0.96;
-        Wave.Render();
     }
 
     // Theme brushes are looked up again when the theme changes.

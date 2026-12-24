@@ -99,4 +99,19 @@
   <data name="OnboardingFolder.Text" xml:space="preserve"><value>Save clips to</value></data>
   <data name="StartupCheck.Content" xml:space="preserve"><value>Start with Windows, so it is always ready</value></data>
   <data name="StartupSwitch.Header" xml:space="preserve"><value>Start with Windows and listen from the system tray</value></data>
+  <data name="UpdateDownload.Content" xml:space="preserve"><value>Download</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>{0} {1} is available</value></data>
+  <data name="UpdateOpen" xml:space="preserve"><value>Open the app to download it.</value></data>
+  <data name="UpdateNone" xml:space="preserve"><value>You have the latest version ({0}).</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Could not check for updates. Are you online?</value></data>
+  <data name="InstalledVersion" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="UpdateNow.Content" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdatesSwitch.Header" xml:space="preserve"><value>Check for updates at startup and once a day</value></data>
+  <data name="UpdatesCheck.Content" xml:space="preserve"><value>Check for new versions on GitHub once a day</value></data>
+  <data name="TraySwitch.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="TraySwitch.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="StartupSwitch.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="StartupSwitch.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="UpdatesSwitch.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="UpdatesSwitch.OffContent" xml:space="preserve"><value>Off</value></data>
 </root>

@@ -66,3 +66,30 @@ public class ShortcutSettingsTests
         }
     }
 }
+
+public class UpdateCheckTests
+{
+    private const string Page = "https://github.com/AlbertoLinde/audio-back/releases/tag/";
+
+    [Fact]
+    public void Picks_the_highest_published_version()
+    {
+        var release = AudioBack.Core.Updates.UpdateCheck.Parse($$"""
+            [
+              { "tag_name": "v0.2.0", "html_url": "{{Page}}v0.2.0", "prerelease": true },
+              { "tag_name": "v0.10.0", "html_url": "{{Page}}v0.10.0" },
+              { "tag_name": "v9.0.0", "html_url": "{{Page}}v9.0.0", "draft": true },
+              { "tag_name": "v8.0.0", "html_url": "https://example.com/v8.0.0" },
+              { "tag_name": "nightly", "html_url": "{{Page}}nightly" }
+            ]
+            """);
+
+        Assert.Equal(new Version(0, 10, 0), release!.Version);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("""{ "message": "rate limited" }""")]
+    public void Answers_nothing_without_releases(string json) =>
+        Assert.Null(AudioBack.Core.Updates.UpdateCheck.Parse(json));
+}

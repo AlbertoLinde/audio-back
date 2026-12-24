@@ -5,6 +5,7 @@
     <Grid x:Name="Root" Background="{ThemeResource BgBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="48" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid x:Name="TitleBar" Background="Transparent" Padding="16,0,0,0">
@@ -17,8 +18,13 @@
                 <ToggleButton x:Uid="NavSettings" x:Name="NavSettings" Click="OnSettings" Height="34" Padding="16,0" />
             </StackPanel>
         </Grid>
-        <views:DashboardView x:Name="Dashboard" Grid.Row="1" />
-        <views:SettingsView x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" />
-        <views:OnboardingView x:Name="Onboarding" Grid.Row="1" Visibility="Collapsed" />
+        <InfoBar x:Name="UpdateBar" Grid.Row="1" Margin="16,0,16,8" Severity="Informational" IsOpen="False">
+            <InfoBar.ActionButton>
+                <Button x:Uid="UpdateDownload" Click="OnDownloadUpdate" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+        <views:DashboardView x:Name="Dashboard" Grid.Row="2" />
+        <views:SettingsView x:Name="SettingsPage" Grid.Row="2" Visibility="Collapsed" />
+        <views:OnboardingView x:Name="Onboarding" Grid.Row="2" Visibility="Collapsed" />
     </Grid>
 </Window>

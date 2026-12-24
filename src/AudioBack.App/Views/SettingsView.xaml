@@ -92,6 +92,11 @@
                     </ComboBox>
                     <ToggleSwitch x:Uid="TraySwitch" x:Name="TraySwitch" Toggled="OnTrayToggled" />
                     <ToggleSwitch x:Uid="StartupSwitch" x:Name="StartupSwitch" Toggled="OnStartupToggled" />
+                    <ToggleSwitch x:Uid="UpdatesSwitch" x:Name="UpdatesSwitch" Toggled="OnUpdatesToggled" />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button x:Uid="UpdateNow" x:Name="UpdateNow" Click="OnCheckNow" />
+                        <TextBlock x:Name="VersionText" VerticalAlignment="Center" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
                 </StackPanel>
             </Border>
         </StackPanel>

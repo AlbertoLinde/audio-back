@@ -1,3 +1,4 @@
+using AudioBack.Core;
 using AudioBack.App.Services;
 using AudioBack.Core.Audio;
 using AudioBack.Core.Configuration;
@@ -63,12 +64,35 @@ public sealed partial class SettingsView : UserControl
         Quality.SelectedIndex = AudioFileFormats.Mp3Bitrates.ToList().IndexOf(audio.Settings.Mp3Kbps);
         Theme.SelectedIndex = (int)audio.Settings.Theme;
         TraySwitch.IsOn = audio.Settings.MinimizeToTray;
+        UpdatesSwitch.IsOn = audio.Settings.CheckForUpdates;
+        VersionText.Text = Text.Get("InstalledVersion", AppInfo.Version);
         StartupSwitch.IsOn = Startup.IsEnabled;
         _loading = false;
         ShowBuffer();
         ShowShortcut();
         ShowFolder();
         ShowSize();
+    }
+
+    public Func<bool, Task<string>> CheckForUpdates { get; set; } = _ => Task.FromResult("");
+
+    public void RefreshUpdates()
+    {
+        _loading = true;
+        UpdatesSwitch.IsOn = _audio.Settings.CheckForUpdates;
+        _loading = false;
+    }
+
+    private void OnUpdatesToggled(object sender, RoutedEventArgs e)
+    {
+        if (!_loading) _audio.Update(_audio.Settings with { CheckForUpdates = UpdatesSwitch.IsOn });
+    }
+
+    private async void OnCheckNow(object sender, RoutedEventArgs e)
+    {
+        UpdateNow.IsEnabled = false;
+        VersionText.Text = await CheckForUpdates(true);
+        UpdateNow.IsEnabled = true;
     }
 
     public void RefreshFolder() => ShowFolder();

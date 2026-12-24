@@ -46,6 +46,7 @@ public sealed partial class MainWindow : Window
         SettingsPage.ReleaseHotkey = _shell.ClearHotkey;
         SettingsPage.Attach(_audio, _handle);
         SettingsPage.SettingsChanged += ApplySettings;
+        SettingsPage.CheckForUpdates = CheckForUpdatesAsync;
         ApplySettings();
         Root.ActualThemeChanged += (_, _) => ApplyCaptionColors();
         if (!_audio.Settings.OnboardingDone) StartOnboarding();
@@ -54,9 +55,10 @@ public sealed partial class MainWindow : Window
         RefreshDevices();
         _model.RefreshClips();
         _timer = DispatcherQueue.CreateTimer();
-        _timer.Interval = TimeSpan.FromMilliseconds(84);
+        _timer.Interval = TimeSpan.FromMilliseconds(33);
         _timer.Tick += (_, _) => Refresh();
         _timer.Start();
+        StartUpdateChecks();
 
         _activation = ThreadPool.RegisterWaitForSingleObject(Program.ActivationRequested,
             (_, _) => DispatcherQueue.TryEnqueue(Show), null, Timeout.Infinite, false);
@@ -83,9 +85,11 @@ public sealed partial class MainWindow : Window
         Dashboard.Visibility = Visibility.Collapsed;
         Onboarding.TrySetHotkey = _shell.SetHotkey;
         Onboarding.WindowHandle = _handle;
-        Onboarding.Finished += (shortcut, startWithWindows, folder) =>
+        Onboarding.Finished += (shortcut, startWithWindows, folder, updates) =>
         {
-            _audio.Update(_audio.Settings with { OutputDirectory = folder });
+            _audio.Update(_audio.Settings with { OutputDirectory = folder, CheckForUpdates = updates });
+            SettingsPage.RefreshUpdates();
+            _ = CheckForUpdatesAsync(manual: false);
             SettingsPage.RefreshFolder();
             _model.RefreshClips();
             Services.Startup.Set(startWithWindows);
@@ -108,7 +112,7 @@ public sealed partial class MainWindow : Window
         _model.RefreshStatus();
         Dashboard.Refresh(visible && Dashboard.Visibility == Visibility.Visible);
 
-        if (_ticks % 12 != 0) return;
+        if (_ticks % 30 != 0) return;
         string key = _model.State switch
         {
             CaptureState.Listening => "TrayListening",
@@ -122,7 +126,7 @@ public sealed partial class MainWindow : Window
             _ => "paused",
         };
         _shell.Update(icon, Text.Get(key, AppInfo.Name));
-        if (visible && _ticks % 36 == 0)
+        if (visible && _ticks % 90 == 0)
         {
             RefreshDevices();
             _model.RefreshClips();
@@ -215,6 +219,7 @@ public sealed partial class MainWindow : Window
     private void OnClosed(object sender, WindowEventArgs args)
     {
         _timer.Stop();
+        _updateTimer.Stop();
         _activation.Unregister(null);
         AppWindow.Changed -= OnWindowChanged;
         Dashboard.StopPlayback();

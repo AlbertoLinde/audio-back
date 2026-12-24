@@ -19,6 +19,7 @@ public sealed partial class SourceViewModel(AudioService audio, TrackKind track)
     private string _message = "";
     private string _level = "–";
     private double _meter;
+    private double _db = -60;
     private bool _lost;
     private bool _refreshing;
 
@@ -92,9 +93,10 @@ public sealed partial class SourceViewModel(AudioService audio, TrackKind track)
         Message = !Enabled ? Text.Get("SourceOff") : Lost ? status.Message ?? "" : "";
 
         bool live = Enabled && !paused && status.State == SourceState.Capturing;
-        double db = Math.Max(-60, 20 * Math.Log10(Math.Max(peak, 1e-6)));
-        Meter = live ? Math.Clamp((db + 60) / 60 * 100, 0, 100) : 0;
-        Level = live ? Math.Round(db).ToString("0") : "–";
+        // Rises at once and falls at about 45 dB per second.
+        _db = Math.Max(Math.Max(-60, 20 * Math.Log10(Math.Max(peak, 1e-6))), _db - 1.5);
+        Meter = live ? Math.Clamp((_db + 60) / 60 * 100, 0, 100) : 0;
+        Level = live ? Math.Round(_db).ToString("0") : "–";
         return live ? peak : 0;
     }
 }

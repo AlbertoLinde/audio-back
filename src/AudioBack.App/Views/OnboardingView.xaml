@@ -42,6 +42,7 @@
                         <Button x:Uid="FolderButton" Grid.Column="1" Click="OnChangeFolder" VerticalAlignment="Bottom" />
                     </Grid>
                     <CheckBox x:Uid="StartupCheck" x:Name="StartupCheck" />
+                    <CheckBox x:Uid="UpdatesCheck" x:Name="UpdatesCheck" />
                     <Grid>
                         <Button x:Uid="OnboardingSkip" Click="OnSkip" Height="40" />
                         <Button x:Uid="OnboardingAccept" x:Name="Accept" Click="OnAccept" Height="40" HorizontalAlignment="Right"

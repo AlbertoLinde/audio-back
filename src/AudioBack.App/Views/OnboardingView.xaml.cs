@@ -35,7 +35,7 @@ public sealed partial class OnboardingView : UserControl
     public nint WindowHandle { get; set; }
 
     /// <summary>The chosen shortcut, whether to start with Windows, and the folder (null for the default).</summary>
-    public event Action<Hotkey, bool, string?>? Finished;
+    public event Action<Hotkey, bool, string?, bool>? Finished;
 
     public void Begin(Settings settings)
     {
@@ -43,6 +43,7 @@ public sealed partial class OnboardingView : UserControl
         FolderText.Text = ClipSaver.Directory(settings);
         _choice = settings.Shortcut == Hotkey.None ? Hotkey.Default : settings.Shortcut;
         StartupCheck.IsChecked = Startup.IsEnabled;
+        UpdatesCheck.IsChecked = settings.CheckForUpdates;
         Visibility = Visibility.Visible;
         ShowKeys();
         Accept.Loaded += (_, _) =>
@@ -153,7 +154,7 @@ public sealed partial class OnboardingView : UserControl
     {
         _pulse?.Stop();
         Visibility = Visibility.Collapsed;
-        Finished?.Invoke(shortcut, StartupCheck.IsChecked == true, _folder);
+        Finished?.Invoke(shortcut, StartupCheck.IsChecked == true, _folder, UpdatesCheck.IsChecked == true);
     }
 
     private async void OnChangeFolder(object sender, RoutedEventArgs e)

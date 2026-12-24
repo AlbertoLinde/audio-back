@@ -29,6 +29,7 @@ fully local.
 - Live waveforms and levels, tray icon, single instance
 - Light and dark themes that follow Windows
 - Optional start with Windows, listening from the tray
+- Optional daily check for new versions, with a download link
 
 ## Planned
 
@@ -82,7 +83,8 @@ program. Once accepted: Free code signing provided by
 
 - Committer and reviewer: [@AlbertoLinde](https://github.com/AlbertoLinde)
 - Approver: [@AlbertoLinde](https://github.com/AlbertoLinde)
-- [Privacy policy](PRIVACY.md): this program will not transfer any information to other
+- [Privacy policy](PRIVACY.md): apart from an update check you can turn off, this
+  program will not transfer any information to other
   networked systems unless specifically requested by the user or the person installing
   or operating it.
 

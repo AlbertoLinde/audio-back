@@ -3,7 +3,7 @@
   <PropertyGroup>
     <Product>Audio Back</Product>
     <Company>Audio Back contributors</Company>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Copyright>Copyright (c) 2026 Audio Back contributors. MIT License.</Copyright>
     <RepositoryUrl>https://github.com/AlbertoLinde/audio-back</RepositoryUrl>
   </PropertyGroup>
