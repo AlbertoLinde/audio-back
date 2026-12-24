@@ -1,0 +1,40 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Install NSIS if missing
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+      - run: ./scripts/test.ps1
+        shell: pwsh
+      - run: ./scripts/package.ps1
+        shell: pwsh
+      - name: Install and uninstall silently
+        shell: pwsh
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\Audio Back"
+          Start-Process artifacts\AudioBack-Setup-x64.exe -ArgumentList '/S' -Wait
+          if (-not (Test-Path "$dir\AudioBack.exe")) { throw 'Install failed.' }
+          Start-Process "$dir\Uninstall.exe" -ArgumentList '/S', "_?=$dir" -Wait
+          if (Test-Path "$dir\AudioBack.exe") { throw 'Uninstall failed.' }
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create $env:GITHUB_REF_NAME
+          artifacts/AudioBack-Setup-x64.exe artifacts/AudioBack-Portable-x64.zip artifacts/SHA256SUMS.txt
+          --title "Audio Back $env:GITHUB_REF_NAME" --notes-file docs/release-notes.md --prerelease

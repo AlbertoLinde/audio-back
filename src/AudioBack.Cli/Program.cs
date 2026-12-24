@@ -23,6 +23,7 @@ if (options.ContainsKey("help"))
           AudioBack --record SECONDS     Record, save one snapshot and exit
                     [--output DIR]       Folder for the saved files
                     [--tracks combined|microphoneonly|systemonly|separate]
+                    [--format mp3|flac|wav]
         """);
     return 0;
 }
@@ -31,6 +32,9 @@ var settings = Settings.Load(Settings.DefaultPath);
 if (options.TryGetValue("output", out string? output)) settings = settings with { OutputDirectory = output };
 if (options.TryGetValue("tracks", out string? tracks))
     settings = settings with { Tracks = Enum.Parse<AudioBack.Core.Export.ExportTracks>(tracks, ignoreCase: true) };
+
+if (options.TryGetValue("format", out string? format))
+    settings = settings with { Format = Enum.Parse<AudioBack.Core.Export.AudioFileFormat>(format, ignoreCase: true) };
 
 if (options.ContainsKey("devices"))
 {

@@ -76,7 +76,7 @@ public sealed partial class MainViewModel(AudioService audio) : ObservableObject
             Notice = Text.Get("Saved", Path.GetFileName(files[0]));
             return (Text.Get("SavedTitle"), string.Join(Environment.NewLine, files.Select(Path.GetFileName)));
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException or global::System.Runtime.InteropServices.COMException)
         {
             Log.Write(e);
             Notice = Text.Get("SaveFailed", e.Message);

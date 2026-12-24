@@ -3,6 +3,7 @@ using AudioBack.Core.Audio;
 using AudioBack.Core.Capture;
 using AudioBack.Core.Configuration;
 using AudioBack.Core.Export;
+using AudioBack.Windows.Encoding;
 using AudioBack.Windows.Wasapi;
 
 namespace AudioBack.Cli;
@@ -27,20 +28,14 @@ internal sealed class Session : IDisposable
     public SourceStatus StatusOf(TrackKind track) =>
         _sources.FirstOrDefault(s => s.Track == track).Source?.Status ?? new SourceStatus(SourceState.Stopped);
 
-    public static string OutputDirectory(Settings settings) => settings.OutputDirectory
-        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic), AppInfo.Name);
+    public static string OutputDirectory(Settings settings) => ClipSaver.Directory(settings);
 
     /// <returns>A summary of the saved clip.</returns>
     public string Save()
     {
         using var snapshot = Engine.CreateSnapshot();
-        string directory = OutputDirectory(_settings);
-        string stem = $"Replay {DateTime.Now:yyyy-MM-dd HH.mm.ss}";
-        string name = stem;
-        for (int n = 2; Directory.Exists(directory) && Directory.EnumerateFiles(directory, name + "*.wav").Any(); n++)
-            name = $"{stem} ({n})";
 
-        var files = WavExporter.Export(snapshot, directory, name, _settings.Tracks);
+        var files = ClipSaver.Save(snapshot, _settings, DateTime.Now, new WindowsAudioEncoder());
         return $"Saved {snapshot.Duration.TotalSeconds:F1} s: {string.Join(" | ", files)}";
     }
 

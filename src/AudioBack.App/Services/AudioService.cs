@@ -2,6 +2,7 @@ using AudioBack.Core.Audio;
 using AudioBack.Core.Capture;
 using AudioBack.Core.Configuration;
 using AudioBack.Core.Export;
+using AudioBack.Windows.Encoding;
 using AudioBack.Windows.Wasapi;
 
 namespace AudioBack.App.Services;
@@ -64,7 +65,7 @@ public sealed class AudioService : IDisposable
         Settings settings = Settings;
         try
         {
-            return await Task.Run(() => ClipSaver.Save(snapshot, settings, DateTime.Now));
+            return await Task.Run(() => ClipSaver.Save(snapshot, settings, DateTime.Now, new WindowsAudioEncoder()));
         }
         finally
         {

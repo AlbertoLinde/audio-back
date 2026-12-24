@@ -25,6 +25,9 @@ public sealed record Settings
     public string? SystemDeviceId { get; init; }
     public ExportTracks Tracks { get; init; } = ExportTracks.Combined;
 
+    public AudioFileFormat Format { get; init; } = AudioFileFormat.Mp3;
+    public int Mp3Kbps { get; init; } = 192;
+
     /// <summary>Null uses the Music folder.</summary>
     public string? OutputDirectory { get; init; }
 
@@ -45,6 +48,8 @@ public sealed record Settings
             return settings with
             {
                 BufferSeconds = (int)seconds,
+                Format = Enum.IsDefined(settings.Format) ? settings.Format : AudioFileFormat.Mp3,
+                Mp3Kbps = AudioFileFormats.Mp3Bitrates.Contains(settings.Mp3Kbps) ? settings.Mp3Kbps : 192,
                 Shortcut = settings.Shortcut is { IsValid: true } shortcut ? shortcut : Hotkey.Default,
             };
         }

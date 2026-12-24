@@ -7,6 +7,10 @@
 <p align="center">Instant replay for audio on Windows 11</p>
 
 <p align="center">
+  <a href="https://github.com/AlbertoLinde/audio-back/releases"><b>Download for Windows 11</b></a>
+</p>
+
+<p align="center">
   <img src="docs/images/earlier-demo.gif" alt="Interface preview" width="900">
 </p>
 
@@ -21,17 +25,17 @@ fully local.
 - Microphone and system audio on separate, synchronized tracks
 - Rolling buffer from 15 seconds to 120 minutes, in memory only
 - Global shortcut, `Ctrl` + `Shift` + `F9` by default, which saves the buffer
-- Save as 16-bit 48 kHz WAV: combined, one track, or separate files
+- Save as MP3 (128 to 320 kbps), FLAC or WAV: combined, one track, or separate files
 - Live waveforms and levels, tray icon, single instance
 - Light and dark themes that follow Windows
 
 ## Planned
 
 - Editor with trimming, plus volume and mute for each track
-- Export to FLAC and MP3
+- 24-bit and float WAV, other sample rates
 - Library with search, sorting and playback
 - Notifications with actions, start with Windows, accessibility pass
-- Installer and portable releases
+- Signed releases
 
 ## Privacy
 
@@ -62,6 +66,12 @@ where you live.
   <img src="docs/images/settings-light.png" alt="Design of the settings screen with buffer length and shortcut options" width="900">
 </picture>
 
+## Download
+
+Get `AudioBack-Setup-x64.exe` or the portable ZIP from
+[Releases](https://github.com/AlbertoLinde/audio-back/releases). They are **not signed
+yet**, so SmartScreen warns on first run.
+
 ## Build and run
 
 Requires Windows 11 and the .NET 10 SDK (`scripts\setup.ps1` installs it for the
@@ -70,6 +80,7 @@ current user).
 ```powershell
 .\scripts\test.ps1      # build and run the tests
 .\scripts\publish.ps1   # self-contained artifacts\app and artifacts\cli
+.\scripts\package.ps1   # installer and portable ZIP (needs NSIS)
 .\artifacts\app\AudioBack.exe
 ```
 

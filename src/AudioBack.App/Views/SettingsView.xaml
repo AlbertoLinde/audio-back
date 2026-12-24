@@ -56,7 +56,15 @@
                         <ComboBoxItem x:Uid="TracksSystem" />
                         <ComboBoxItem x:Uid="TracksSeparate" />
                     </ComboBox>
-                    <TextBlock x:Uid="FormatNote" Foreground="{ThemeResource SubBrush}" />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <ComboBox x:Uid="FormatBox" x:Name="Format" Width="240" SelectionChanged="OnFormatChanged">
+                            <ComboBoxItem x:Uid="FormatMp3" />
+                            <ComboBoxItem x:Uid="FormatFlac" />
+                            <ComboBoxItem x:Uid="FormatWav" />
+                        </ComboBox>
+                        <ComboBox x:Uid="QualityBox" x:Name="Quality" Width="180" SelectionChanged="OnQualityChanged" />
+                    </StackPanel>
+                    <TextBlock x:Name="SizeNote" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />

@@ -18,11 +18,11 @@ public class AppSupportTests
             using var buffer = new RollingBuffer(Internal.SampleRate * 10);
             buffer.Commit(TrackKind.Microphone, Internal.SampleRate * 2);
             using var snapshot = buffer.CreateSnapshot(buffer.EndFrame);
-            var settings = new Settings { OutputDirectory = directory };
+            var settings = new Settings { OutputDirectory = directory, Format = AudioFileFormat.Wav };
             var now = new DateTime(2026, 1, 2, 3, 4, 5);
 
-            ClipSaver.Save(snapshot, settings, now);
-            ClipSaver.Save(snapshot, settings, now);
+            ClipSaver.Save(snapshot, settings, now, null!);
+            ClipSaver.Save(snapshot, settings, now, null!);
             File.WriteAllText(Path.Combine(directory, "broken.wav"), "nope");
 
             var clips = ClipFiles.Recent(directory, 5);

@@ -56,6 +56,7 @@ internal static class ConsoleApp
             Console.WriteLine($"  3. Buffer length ...... {TimeSpan.FromSeconds(settings.BufferSeconds):g} (about {settings.BufferSeconds * (double)Internal.BytesPerSecond / 1e6:F0} MB)");
             Console.WriteLine($"  4. Saved tracks ....... {settings.Tracks}");
             Console.WriteLine($"  5. Output folder ...... {Session.OutputDirectory(settings)}");
+            Console.WriteLine($"  6. Format ............. {settings.Format}{(settings.Format == AudioFileFormat.Mp3 ? $" {settings.Mp3Kbps} kbps" : "")}");
             Console.WriteLine();
             Console.WriteLine("  Enter. Start listening      Q. Quit");
             Console.WriteLine("  Nothing is recorded until you start.");
@@ -69,6 +70,7 @@ internal static class ConsoleApp
                 case '3': settings = PickBuffer(settings); break;
                 case '4': settings = settings with { Tracks = (ExportTracks)(((int)settings.Tracks + 1) % 4) }; break;
                 case '5': settings = PickFolder(settings); break;
+                case '6': settings = settings with { Format = (AudioFileFormat)(((int)settings.Format + 1) % 3) }; break;
                 case 'q' or 'Q': return;
                 default:
                     if (key.Key == ConsoleKey.Enter) Listen(settings);
@@ -92,7 +94,7 @@ internal static class ConsoleApp
                 {
                     case ConsoleKey.S:
                         try { message = session.Save(); }
-                        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
+                        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException or System.Runtime.InteropServices.COMException)
                         {
                             message = "Could not save: " + e.Message;
                         }

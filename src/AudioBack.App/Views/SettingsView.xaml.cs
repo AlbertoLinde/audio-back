@@ -16,6 +16,7 @@ namespace AudioBack.App.Views;
 public sealed partial class SettingsView : UserControl
 {
     private static readonly int[] Presets = [15, 30, 60, 120, 300, 600, 900, 1800, 3600];
+    private static readonly AudioFileFormat[] Formats = [AudioFileFormat.Mp3, AudioFileFormat.Flac, AudioFileFormat.Wav];
 
     private AudioService _audio = null!;
     private nint _window;
@@ -59,12 +60,16 @@ public sealed partial class SettingsView : UserControl
         }
 
         Tracks.SelectedIndex = (int)audio.Settings.Tracks;
+        Format.SelectedIndex = Array.IndexOf(Formats, audio.Settings.Format);
+        foreach (int kbps in AudioFileFormats.Mp3Bitrates) Quality.Items.Add($"{kbps} kbps");
+        Quality.SelectedIndex = AudioFileFormats.Mp3Bitrates.ToList().IndexOf(audio.Settings.Mp3Kbps);
         Theme.SelectedIndex = (int)audio.Settings.Theme;
         TraySwitch.IsOn = audio.Settings.MinimizeToTray;
         _loading = false;
         ShowBuffer();
         ShowShortcut();
         ShowFolder();
+        ShowSize();
     }
 
     private static double Megabytes(int seconds) => Math.Round(seconds * (double)Internal.BytesPerSecond / 1e6, 1);
@@ -110,6 +115,7 @@ public sealed partial class SettingsView : UserControl
     private void OnApply(object sender, RoutedEventArgs e)
     {
         Save(_audio.Settings with { BufferSeconds = _picked });
+        ShowSize();
         ShowBuffer();
     }
 
@@ -197,11 +203,36 @@ public sealed partial class SettingsView : UserControl
         if (await picker.PickSingleFolderAsync() is not { } folder) return;
         Save(_audio.Settings with { OutputDirectory = folder.Path });
         ShowFolder();
+        ShowSize();
     }
 
     private void OnTracksChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (!_loading) Save(_audio.Settings with { Tracks = (ExportTracks)Tracks.SelectedIndex });
+        if (_loading) return;
+        Save(_audio.Settings with { Tracks = (ExportTracks)Tracks.SelectedIndex });
+        ShowSize();
+    }
+
+    private void OnFormatChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading) return;
+        Save(_audio.Settings with { Format = Formats[Format.SelectedIndex] });
+        ShowSize();
+    }
+
+    private void OnQualityChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading) return;
+        Save(_audio.Settings with { Mp3Kbps = AudioFileFormats.Mp3Bitrates[Quality.SelectedIndex] });
+        ShowSize();
+    }
+
+    private void ShowSize()
+    {
+        Settings s = _audio.Settings;
+        Quality.Visibility = s.Format == AudioFileFormat.Mp3 ? Visibility.Visible : Visibility.Collapsed;
+        double megabytes = AudioFileFormats.EstimateBytes(s.Format, s.Mp3Kbps, s.Tracks, s.BufferSeconds) / 1e6;
+        SizeNote.Text = Text.Get("SizeEstimate", Text.Duration(TimeSpan.FromSeconds(s.BufferSeconds)), Math.Round(megabytes, 1));
     }
 
     private void OnThemeChanged(object sender, SelectionChangedEventArgs e)
