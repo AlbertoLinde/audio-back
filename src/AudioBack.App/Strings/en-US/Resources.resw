@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Microphone" xml:space="preserve"><value>Microphone</value></data>
+  <data name="SystemAudio" xml:space="preserve"><value>System audio</value></data>
+  <data name="DefaultDevice" xml:space="preserve"><value>Default: {0}</value></data>
+  <data name="DefaultDeviceNone" xml:space="preserve"><value>Windows default (none)</value></data>
+  <data name="DisconnectedDevice" xml:space="preserve"><value>Selected device (not connected)</value></data>
+  <data name="SourceOff" xml:space="preserve"><value>Off. This track is not recorded.</value></data>
+  <data name="TitleListening" xml:space="preserve"><value>Listening</value></data>
+  <data name="TitlePaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TitleUnavailable" xml:space="preserve"><value>Device unavailable</value></data>
+  <data name="TitleOff" xml:space="preserve"><value>Not recording</value></data>
+  <data name="SubtitleListening" xml:space="preserve"><value>The last {0} are always ready to save.</value></data>
+  <data name="SubtitlePaused" xml:space="preserve"><value>Nothing new is recorded. Your audio is still here.</value></data>
+  <data name="SubtitleUnavailable" xml:space="preserve"><value>Reconnect the device or pick another. The other source is still recorded.</value></data>
+  <data name="SubtitleOff" xml:space="preserve"><value>Both sources are off.</value></data>
+  <data name="Start" xml:space="preserve"><value>Start listening</value></data>
+  <data name="Pause" xml:space="preserve"><value>Pause listening</value></data>
+  <data name="BufferOf" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="SaveLast" xml:space="preserve"><value>Save last {0}</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved {0}</value></data>
+  <data name="SavedTitle" xml:space="preserve"><value>Replay saved</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Could not save: {0}</value></data>
+  <data name="SaveFailedTitle" xml:space="preserve"><value>Could not save the replay</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} seconds</value></data>
+  <data name="OneMinute" xml:space="preserve"><value>1 minute</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} minutes</value></data>
+  <data name="Today" xml:space="preserve"><value>Today, {0}</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>Yesterday, {0}</value></data>
+  <data name="Play" xml:space="preserve"><value>Play {0}</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stop {0}</value></data>
+  <data name="Estimate" xml:space="preserve"><value>{0} will use about {1} MB of memory</value></data>
+  <data name="EstimateCurrent" xml:space="preserve"><value>{0} uses about {1} MB of memory</value></data>
+  <data name="CurrentBuffer" xml:space="preserve"><value>This is your current buffer.</value></data>
+  <data name="Now" xml:space="preserve"><value>Now: {0}, {1} MB.</value></data>
+  <data name="LowMemory" xml:space="preserve"><value>Your PC may not have enough free memory for this.</value></data>
+  <data name="ShortcutPrompt" xml:space="preserve"><value>Press the new keys (Esc cancels)</value></data>
+  <data name="ShortcutTaken" xml:space="preserve"><value>Another application already uses that shortcut.</value></data>
+  <data name="ShortcutInvalid" xml:space="preserve"><value>Use a function key, or Ctrl, Alt or Win with a letter or number.</value></data>
+  <data name="Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Change" xml:space="preserve"><value>Change</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrayListening" xml:space="preserve"><value>{0}: listening</value></data>
+  <data name="TrayPaused" xml:space="preserve"><value>{0}: paused</value></data>
+  <data name="TrayUnavailable" xml:space="preserve"><value>{0}: device unavailable</value></data>
+  <data name="TrayLevels" xml:space="preserve"><value>Mic {0} dB, system {1} dB</value></data>
+  <data name="TraySave" xml:space="preserve"><value>Save instant replay</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="TrayClear" xml:space="preserve"><value>Clear buffer</value></data>
+  <data name="TrayQuit" xml:space="preserve"><value>Quit</value></data>
+  <data name="NavListen.Content" xml:space="preserve"><value>Listen</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Settings</value></data>
+  <data name="RetryButton.Content" xml:space="preserve"><value>Try again</value></data>
+  <data name="BufferCaption.Text" xml:space="preserve"><value>Buffer</value></data>
+  <data name="MemoryCaption.Text" xml:space="preserve"><value>Memory in use</value></data>
+  <data name="ShortcutCaption.Text" xml:space="preserve"><value>Shortcut</value></data>
+  <data name="RecentHeading.Text" xml:space="preserve"><value>Recent clips</value></data>
+  <data name="OpenFolderButton.Content" xml:space="preserve"><value>Open folder</value></data>
+  <data name="NoClips.Text" xml:space="preserve"><value>No clips yet. Save a replay and it appears here.</value></data>
+  <data name="SettingsHeading.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="BufferHeading.Text" xml:space="preserve"><value>Buffer length</value></data>
+  <data name="CustomMinutes.Header" xml:space="preserve"><value>Custom length in minutes, up to 120</value></data>
+  <data name="ApplyButton.Content" xml:space="preserve"><value>Apply</value></data>
+  <data name="ClearButton.Content" xml:space="preserve"><value>Clear buffer</value></data>
+  <data name="ShortcutHeading.Text" xml:space="preserve"><value>Shortcut</value></data>
+  <data name="ShortcutLabel.Text" xml:space="preserve"><value>Save instant replay</value></data>
+  <data name="ShortcutHint.Text" xml:space="preserve"><value>Saves the whole buffer right away, even when another window has focus.</value></data>
+  <data name="FilesHeading.Text" xml:space="preserve"><value>Saved files</value></data>
+  <data name="TracksBox.Header" xml:space="preserve"><value>Tracks</value></data>
+  <data name="TracksCombined.Content" xml:space="preserve"><value>Combined</value></data>
+  <data name="TracksMic.Content" xml:space="preserve"><value>Microphone only</value></data>
+  <data name="TracksSystem.Content" xml:space="preserve"><value>System audio only</value></data>
+  <data name="TracksSeparate.Content" xml:space="preserve"><value>Separate files</value></data>
+  <data name="FormatNote.Text" xml:space="preserve"><value>Files are 16-bit, 48 kHz WAV.</value></data>
+  <data name="FolderLabel.Text" xml:space="preserve"><value>Folder</value></data>
+  <data name="FolderButton.Content" xml:space="preserve"><value>Change</value></data>
+  <data name="WindowHeading.Text" xml:space="preserve"><value>Window</value></data>
+  <data name="ThemeBox.Header" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeSystem.Content" xml:space="preserve"><value>System</value></data>
+  <data name="ThemeLight.Content" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark.Content" xml:space="preserve"><value>Dark</value></data>
+  <data name="TraySwitch.Header" xml:space="preserve"><value>Keep listening in the system tray when minimized</value></data>
+</root>

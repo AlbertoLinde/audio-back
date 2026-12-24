@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --panel: {{t.panel}}; --raise: {{t.raise}}; --line: {{t.line}}; --text: {{t.text}}; --sub: {{t.sub}}; --acc: {{t.acc}}; --on: {{t.on}}; --sys: {{t.sys}}; --warn: {{t.warn}}; --danger: {{t.danger}}; color-scheme: {{t.scheme}}; box-sizing: border-box; width: 400px; height: 372px; padding: 16px; display: flex; flex-direction: column; gap: 16px; background: var(--bg); color: var(--text); font-family: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', 'Open Sans', sans-serif; font-size: 14px; line-height: 20px"><section style="padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); display: flex; flex-direction: column; gap: 14px"><div><div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; line-height: 16px; color: var(--sub)"><span>Earlier</span><span>Now</span></div><h2 style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600">Saved the last 5 minutes</h2><p style="margin: 0; color: var(--sub)">Replay 2026-12-24 21.14.flac, about 32 MB</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><a href="{{href.editor}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Trim</a><button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Open file location</button></div></section><section style="padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); display: flex; flex-direction: column; gap: 14px"><div><div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; line-height: 16px; color: var(--sub)"><span>Earlier</span><span>Now</span></div><h2 style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600">Microphone disconnected</h2><p style="margin: 0; color: var(--sub)">System audio is still being recorded.</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><a href="{{href.home}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Pick a device</a><button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Dismiss</button></div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light", "system"], "default": "dark"}, "$preview": {"width": 400, "height": 372}}'>
+const DARK = { scheme: 'dark', bg: '#1b1d21', panel: '#24272c', raise: '#2f3339', line: '#3b4048', text: '#f2f4f7', sub: '#aeb4bf', acc: '#5ea8ff', on: '#06182e', sys: '#c6d4e6', warn: '#f0b45a', danger: '#ff9a8f' };
+const LIGHT = { scheme: 'light', bg: '#f3f5f8', panel: '#ffffff', raise: '#e9edf2', line: '#d3dae3', text: '#14181f', sub: '#535c6a', acc: '#0a5fd1', on: '#ffffff', sys: '#27446e', warn: '#8a5200', danger: '#b3261e' };
+const themeOf = (v) => v === 'light' || (v === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches) ? LIGHT : DARK;
+const linksOf = (t) => t === LIGHT ? { home: 'LightDashboard.dc.html', editor: 'LightEditor.dc.html', library: 'LightLibrary.dc.html', settings: 'LightSettings.dc.html' } : { home: 'Main.dc.html', editor: 'Editor.dc.html', library: 'Library.dc.html', settings: 'Settings.dc.html' };
+const rnd = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+const noise = (x, k) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return rnd(i, k) * (1 - u) + rnd(i + 1, k) * u; };
+const env = (track, t) => {
+  if (track === 'mic') { const g = Math.max(0, Math.min(1, (noise(t / 2.6, 1) - 0.4) * 7)); return 0.015 + g * (0.12 + 0.8 * noise(t * 4.2, 2) * (0.45 + 0.55 * noise(t * 12, 3))); }
+  const q = Math.max(0, Math.min(1, (noise(t / 17, 4) - 0.18) * 9)), b = ((t % 0.5) + 0.5) % 0.5;
+  return 0.01 + q * (0.2 + 0.25 * noise(t / 5, 5) + 0.3 * Math.exp(-b * 9) + 0.16 * noise(t * 13, 6));
+};
+const wave = (track, t0, dt, n) => { let d = ''; for (let i = 0; i < n; i++) { const h = Math.max(1, Math.min(1, env(track, t0 + i * dt)) * 46); d += 'M' + (i + 0.18) + ' ' + (50 - h).toFixed(1) + 'h.64v' + (2 * h).toFixed(1) + 'h-.64z'; } return d; };
+const PLAY = 'M3 1.500v11l9.500-5.500z', PAUSE = 'M2.500 1.500h3v11h-3zM8.500 1.500h3v11h-3z';
+const clock = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); };
+class Component extends DCLogic { renderVals() { const t = themeOf(this.props.theme ?? 'dark'); return { t, href: linksOf(t) }; } }
+</script>
+</body>
+</html>

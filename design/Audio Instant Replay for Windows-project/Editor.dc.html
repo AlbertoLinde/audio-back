@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recover audio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --panel: {{t.panel}}; --raise: {{t.raise}}; --line: {{t.line}}; --text: {{t.text}}; --sub: {{t.sub}}; --acc: {{t.acc}}; --on: {{t.on}}; --sys: {{t.sys}}; --warn: {{t.warn}}; --danger: {{t.danger}}; color-scheme: {{t.scheme}}; position: relative; box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', 'Open Sans', sans-serif; font-size: 14px; line-height: 20px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 48px; padding-left: 16px">
+<div style="display: flex; align-items: center; gap: 10px; flex: 1 1 150px">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8v4M7 4.500v11M11 7v6"></path><path d="M16 3v14" stroke="var(--text)"></path></svg>
+<span style="font-size: 13px; font-weight: 600">Earlier</span>
+</div>
+<nav aria-label="Main" style="display: flex; gap: 4px">
+<a href="{{href.home}}" aria-current="page" style="display: flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 6px; background: var(--raise); color: var(--text); font-weight: 600; text-decoration: none">Listen</a>
+<a href="{{href.library}}" style="display: flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 6px; color: var(--sub); text-decoration: none">Library</a>
+<a href="{{href.settings}}" style="display: flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 6px; color: var(--sub); text-decoration: none">Settings</a>
+</nav>
+<div style="display: flex; justify-content: flex-end; flex: 1 1 150px">
+<button type="button" aria-label="Minimize to tray" style="width: 46px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--text)"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 6h10"></path></svg></button>
+<button type="button" aria-label="Maximize" style="width: 46px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--text)"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" fill="none" aria-hidden="true"><rect x="1.500" y="1.500" width="9" height="9" rx="1.500"></rect></svg></button>
+<button type="button" aria-label="Close" style="width: 46px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--text)"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"></path></svg></button>
+</div>
+</header>
+<main style="display: flex; flex-direction: column; gap: 16px; padding: 12px 24px 24px">
+<section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div><h1 style="margin: 0; font-family: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', 'Open Sans', sans-serif; font-weight: 600; font-size: 28px; line-height: 36px">Replay from 21:14</h1><p style="margin: 0; color: var(--sub)">This snapshot is safe. Earlier is still listening.</p></div>
+<div style="display: flex; gap: 8px"><a href="{{href.home}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; height: 44px">Discard</a><button type="button" onClick="{{openDialog}}" style="display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--acc); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; height: 44px">{{saveLabel}}</button></div>
+</section>
+
+<section aria-label="Whole buffer">
+<div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; color: var(--sub)"><span>Whole buffer, 5:00</span><span>Click to move the view below</span></div>
+<div onPointerDown="{{jump}}" style="position: relative; height: 48px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); cursor: pointer">
+<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 300 100" preserveAspectRatio="none" style="display: block"><path d="{{overSys}}" fill="var(--sys)" opacity="0.45"></path><path d="{{overMic}}" fill="var(--acc)"></path></svg>
+<div style="position: absolute; top: 0; bottom: 0; left: {{oa}}%; width: {{ow}}%; background: color-mix(in srgb, var(--acc) 38%, transparent)"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: {{va}}%; width: {{vw}}%; box-sizing: border-box; border: 2px solid var(--text); border-radius: 6px"></div>
+</div>
+</section>
+
+<section aria-label="Selection" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden">
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 220px; max-width: 250px; padding-top: 28px">
+<sc-for list="{{lanes}}" as="s" hint-placeholder-count="2">
+<div style="box-sizing: border-box; height: 156px; padding: 14px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="display: flex; align-items: center; gap: 8px; font-weight: 600"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: {{s.color}}"></span>{{s.name}}</span>
+<button type="button" aria-pressed="{{s.muted}}" onClick="{{s.mute}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: {{s.muteBg}}; color: {{s.muteFg}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{s.muteLabel}}</button></div>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--sub)">Volume<input type="range" min="0" max="100" value="{{s.vol}}" onChange="{{s.setVol}}" aria-label="{{s.volLabel}}" style="flex: 1; min-width: 0; margin: 0; accent-color: {{s.color}}"><span style="width: 36px; text-align: right; font-variant-numeric: tabular-nums">{{s.vol}}%</span></label>
+</div>
+</sc-for>
+</div>
+<div onPointerDown="{{tlDown}}" onPointerMove="{{tlMove}}" onPointerUp="{{tlUp}}" style="flex: 999 1 420px; min-width: 0; position: relative; background: var(--bg); cursor: text; touch-action: none; user-select: none">
+<div style="position: relative; height: 28px"><sc-for list="{{ticks}}" as="k" hint-placeholder-count="5"><span style="position: absolute; left: {{k.x}}%; top: 6px; padding-left: 6px; border-left: 1px solid var(--line); font-size: 12px; line-height: 16px; color: var(--sub); font-variant-numeric: tabular-nums">{{k.label}}</span></sc-for></div>
+<sc-for list="{{lanes}}" as="s" hint-placeholder-count="2"><div style="box-sizing: border-box; height: 156px; border-top: 1px solid var(--line)"><svg role="img" aria-label="{{s.waveLabel}}" width="100%" height="100%" viewBox="0 0 180 100" preserveAspectRatio="none" style="display: block; opacity: {{s.opacity}}; transform: scaleY({{s.scale}})"><path d="{{s.path}}" fill="{{s.color}}"></path></svg></div></sc-for>
+<div style="position: absolute; top: 28px; bottom: 0; left: 0; width: {{dimL}}%; background: color-mix(in srgb, var(--bg) 72%, transparent); pointer-events: none"></div>
+<div style="position: absolute; top: 28px; bottom: 0; right: 0; width: {{dimR}}%; background: color-mix(in srgb, var(--bg) 72%, transparent); pointer-events: none"></div>
+<sc-if value="{{aShow}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Clip start, use the arrow keys to move" onPointerDown="{{aDown}}" onKeyDown="{{aKey}}" style="position: absolute; top: 28px; bottom: 0; left: {{aPct}}%; width: 24px; margin-left: -12px; padding: 0; border: 0; background: transparent; cursor: ew-resize; touch-action: none"><span style="position: absolute; top: 0; bottom: 0; left: 11px; width: 2px; background: var(--acc)"></span><span style="position: absolute; top: 50%; left: 6px; width: 12px; height: 36px; margin-top: -18px; border-radius: 4px; background: var(--acc)"></span></button></sc-if><sc-if value="{{bShow}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Clip end, use the arrow keys to move" onPointerDown="{{bDown}}" onKeyDown="{{bKey}}" style="position: absolute; top: 28px; bottom: 0; left: {{bPct}}%; width: 24px; margin-left: -12px; padding: 0; border: 0; background: transparent; cursor: ew-resize; touch-action: none"><span style="position: absolute; top: 0; bottom: 0; left: 11px; width: 2px; background: var(--acc)"></span><span style="position: absolute; top: 50%; left: 6px; width: 12px; height: 36px; margin-top: -18px; border-radius: 4px; background: var(--acc)"></span></button></sc-if>
+<sc-if value="{{pShow}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position: absolute; top: 14px; bottom: 0; left: {{pPct}}%; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none"><span style="position: absolute; top: 0; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--text)"></span></div></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 16px; border-top: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 12px"><button type="button" aria-label="{{playLabel}}" onClick="{{togglePlay}}" style="display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--text); color: var(--bg); cursor: pointer"><svg width="16" height="16" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"></path></svg></button><span style="width: 62px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums">{{posLabel}}</span></div>
+<div role="group" aria-label="Playback speed" style="display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg)"><sc-for list="{{speeds}}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 5px; background: {{o.bg}}; color: {{o.fg}}; font: inherit; font-weight: 600; cursor: pointer">{{o.label}}</button></sc-for></div>
+<div><div style="font-size: 12px; line-height: 16px; color: var(--sub)">Start</div><div style="display: flex; align-items: center; gap: 4px"><button type="button" aria-label="Start 0.1 seconds earlier" onClick="{{aDn}}" style="width: 28px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--raise); color: var(--text); font: inherit; cursor: pointer">−</button><span style="width: 58px; text-align: center; font-variant-numeric: tabular-nums">{{aLabel}}</span><button type="button" aria-label="Start 0.1 seconds later" onClick="{{aUp}}" style="width: 28px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--raise); color: var(--text); font: inherit; cursor: pointer">+</button></div></div><div><div style="font-size: 12px; line-height: 16px; color: var(--sub)">End</div><div style="display: flex; align-items: center; gap: 4px"><button type="button" aria-label="End 0.1 seconds earlier" onClick="{{bDn}}" style="width: 28px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--raise); color: var(--text); font: inherit; cursor: pointer">−</button><span style="width: 58px; text-align: center; font-variant-numeric: tabular-nums">{{bLabel}}</span><button type="button" aria-label="End 0.1 seconds later" onClick="{{bUp}}" style="width: 28px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--raise); color: var(--text); font: inherit; cursor: pointer">+</button></div></div>
+<div><div style="font-size: 12px; line-height: 16px; color: var(--sub)">Clip length</div><div style="font-size: 18px; line-height: 30px; font-weight: 600; font-variant-numeric: tabular-nums">{{selLabel}}</div></div>
+<div style="display: flex; gap: 4px"><button type="button" aria-label="Zoom out" onClick="{{zoomOut}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; width: 36px; padding: 0"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.600" aria-hidden="true"><path d="M2 7h10"></path></svg></button><button type="button" aria-label="Zoom in" onClick="{{zoomIn}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; width: 36px; padding: 0"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.600" aria-hidden="true"><path d="M2 7h10M7 2v10"></path></svg></button><button type="button" onClick="{{fit}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Fit clip</button></div>
+</div>
+</section>
+</main>
+<sc-if value="{{dialog}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 5; display: grid; justify-items: center; align-items: center; padding: 12px 16px; background: rgba(8, 11, 16, 0.6)"><div role="dialog" aria-modal="true" aria-label="Save clip" style="width: 100%; max-width: 460px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4)"><dc-import name="SaveDialog" theme="{{theme}}" heading="{{dialogHeading}}" clip="{{dialogClip}}" seconds="{{dialogSeconds}}" on-close="{{closeDialog}}" hint-size="100%,600px"></dc-import></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light", "system"], "default": "dark"}, "$preview": {"width": 1080, "height": 680}}'>
+const DARK = { scheme: 'dark', bg: '#1b1d21', panel: '#24272c', raise: '#2f3339', line: '#3b4048', text: '#f2f4f7', sub: '#aeb4bf', acc: '#5ea8ff', on: '#06182e', sys: '#c6d4e6', warn: '#f0b45a', danger: '#ff9a8f' };
+const LIGHT = { scheme: 'light', bg: '#f3f5f8', panel: '#ffffff', raise: '#e9edf2', line: '#d3dae3', text: '#14181f', sub: '#535c6a', acc: '#0a5fd1', on: '#ffffff', sys: '#27446e', warn: '#8a5200', danger: '#b3261e' };
+const themeOf = (v) => v === 'light' || (v === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches) ? LIGHT : DARK;
+const linksOf = (t) => t === LIGHT ? { home: 'LightDashboard.dc.html', editor: 'LightEditor.dc.html', library: 'LightLibrary.dc.html', settings: 'LightSettings.dc.html' } : { home: 'Main.dc.html', editor: 'Editor.dc.html', library: 'Library.dc.html', settings: 'Settings.dc.html' };
+const rnd = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+const noise = (x, k) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return rnd(i, k) * (1 - u) + rnd(i + 1, k) * u; };
+const env = (track, t) => {
+  if (track === 'mic') { const g = Math.max(0, Math.min(1, (noise(t / 2.6, 1) - 0.4) * 7)); return 0.015 + g * (0.12 + 0.8 * noise(t * 4.2, 2) * (0.45 + 0.55 * noise(t * 12, 3))); }
+  const q = Math.max(0, Math.min(1, (noise(t / 17, 4) - 0.18) * 9)), b = ((t % 0.5) + 0.5) % 0.5;
+  return 0.01 + q * (0.2 + 0.25 * noise(t / 5, 5) + 0.3 * Math.exp(-b * 9) + 0.16 * noise(t * 13, 6));
+};
+const wave = (track, t0, dt, n) => { let d = ''; for (let i = 0; i < n; i++) { const h = Math.max(1, Math.min(1, env(track, t0 + i * dt)) * 46); d += 'M' + (i + 0.18) + ' ' + (50 - h).toFixed(1) + 'h.64v' + (2 * h).toFixed(1) + 'h-.64z'; } return d; };
+const PLAY = 'M3 1.500v11l9.500-5.500z', PAUSE = 'M2.500 1.500h3v11h-3zM8.500 1.500h3v11h-3z';
+const clock = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); };
+const segOf = (t, list, cur, set) => list.map((l) => ({ label: l, on: l === cur, pick: () => set(l), bg: l === cur ? t.acc : 'transparent', fg: l === cur ? t.on : t.sub }));
+const mb = (b) => b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : b >= 1e7 ? Math.round(b / 1e6) + ' MB' : (b / 1e6).toFixed(1) + ' MB';
+
+const fine = (s) => clock(s) + '.' + Math.floor((s % 1) * 10 + 1e-6);
+class Component extends DCLogic {
+  state = { a: 231, b: 251, v0: 219, vl: 45, pos: 238.4, playing: false, speed: '1×', mic: 100, sys: 60, micMute: false, sysMute: false, dialog: false };
+  componentWillUnmount() { clearInterval(this.timer); }
+  toggle() {
+    clearInterval(this.timer);
+    if (this.state.playing) return this.setState({ playing: false });
+    this.setState((s) => ({ playing: true, pos: s.pos >= s.b - 0.05 || s.pos < s.a ? s.a : s.pos }));
+    this.timer = setInterval(() => this.setState((s) => { const p = s.pos + 0.05 * parseFloat(s.speed); if (p >= s.b) { clearInterval(this.timer); return { pos: s.b, playing: false }; } return { pos: p }; }), 50);
+  }
+  move(k, v) { this.setState((s) => k === 'a' ? { a: Math.max(0, Math.min(v, s.b - 0.5)) } : k === 'b' ? { b: Math.min(300, Math.max(v, s.a + 0.5)) } : { pos: Math.max(0, Math.min(300, v)) }); }
+  view(v0, vl) { vl = Math.max(5, Math.min(300, vl)); this.setState({ vl, v0: Math.max(0, Math.min(300 - vl, v0)) }); }
+  at(e) { const r = e.currentTarget.getBoundingClientRect(); return this.state.v0 + (e.clientX - r.left) / r.width * this.state.vl; }
+  renderVals() {
+    const S = this.state, t = themeOf(this.props.theme ?? 'dark'), pct = (x) => (x - S.v0) / S.vl * 100, cl = (x) => Math.max(0, Math.min(100, x)), inV = (x) => x >= S.v0 - 0.01 && x <= S.v0 + S.vl + 0.01;
+    const lane = (id, name) => ({ name, color: id === 'mic' ? t.acc : t.sys, path: wave(id, S.v0, S.vl / 180, 180), waveLabel: name + ' waveform', vol: S[id], volLabel: name + ' volume', setVol: (e) => this.setState({ [id]: Number(e.target.value) }),
+      muted: S[id + 'Mute'], mute: () => this.setState({ [id + 'Mute']: !S[id + 'Mute'] }), muteLabel: S[id + 'Mute'] ? 'Muted' : 'Mute', muteBg: S[id + 'Mute'] ? t.text : t.raise, muteFg: S[id + 'Mute'] ? t.bg : t.text, opacity: S[id + 'Mute'] ? 0.25 : 1, scale: 0.15 + 0.85 * S[id] / 100 });
+    const every = [1, 2, 5, 10, 30, 60].find((x) => S.vl / x <= 7) ?? 60, ticks = [];
+    for (let k = Math.ceil(S.v0 / every) * every; k < S.v0 + S.vl * 0.95; k += every) ticks.push({ x: pct(k), label: clock(k) });
+    const key = (k) => (e) => { const d = e.key === 'ArrowLeft' ? -0.1 : e.key === 'ArrowRight' ? 0.1 : 0; if (d) { e.preventDefault(); this.move(k, S[k] + d); } };
+    const mid = S.v0 + S.vl / 2, len = S.b - S.a;
+    return { t, theme: this.props.theme ?? 'dark', href: linksOf(t), lanes: [lane('mic', 'Microphone'), lane('sys', 'System audio')], ticks,
+      overMic: wave('mic', 0, 1, 300), overSys: wave('sys', 0, 1, 300), oa: S.a / 3, ow: len / 3, va: S.v0 / 3, vw: S.vl / 3,
+      jump: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.view((e.clientX - r.left) / r.width * 300 - S.vl / 2, S.vl); },
+      dimL: cl(pct(S.a)), dimR: 100 - cl(pct(S.b)), aPct: pct(S.a), bPct: pct(S.b), aShow: inV(S.a), bShow: inV(S.b), pShow: inV(S.pos), pPct: pct(S.pos),
+      aDown: () => { this.drag = 'a'; }, bDown: () => { this.drag = 'b'; }, aKey: key('a'), bKey: key('b'),
+      tlDown: (e) => { this.drag = this.drag || 'pos'; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} if (this.drag === 'pos') this.move('pos', this.at(e)); },
+      tlMove: (e) => { if (this.drag) this.move(this.drag, this.at(e)); }, tlUp: () => { this.drag = null; },
+      playIcon: S.playing ? PAUSE : PLAY, playLabel: S.playing ? 'Pause' : 'Play', togglePlay: () => this.toggle(), posLabel: fine(S.pos),
+      speeds: segOf(t, ['0.5×', '1×', '1.5×', '2×'], S.speed, (v) => this.setState({ speed: v })),
+      aLabel: fine(S.a), bLabel: fine(S.b), aDn: () => this.move('a', S.a - 0.1), aUp: () => this.move('a', S.a + 0.1), bDn: () => this.move('b', S.b - 0.1), bUp: () => this.move('b', S.b + 0.1),
+      selLabel: fine(len), saveLabel: 'Save ' + clock(len) + ' clip', zoomIn: () => this.view(mid - S.vl / 4, S.vl / 2), zoomOut: () => this.view(mid - S.vl, S.vl * 2), fit: () => this.view(S.a - len * 0.25, len * 1.5),
+      dialog: S.dialog, openDialog: () => this.setState({ dialog: true }), closeDialog: () => this.setState({ dialog: false }), dialogHeading: 'Save clip', dialogClip: 'Replay 2026-12-24 21.14', dialogSeconds: len };
+  }
+}
+</script>
+</body>
+</html>

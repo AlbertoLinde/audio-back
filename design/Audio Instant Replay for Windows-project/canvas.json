@@ -1,0 +1,163 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 700,
+      "title": "Dashboard",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LightDashboard.dc.html",
+      "x": 0,
+      "y": 1180,
+      "w": 1080,
+      "h": 700,
+      "title": "Dashboard, light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Editor.dc.html",
+      "x": 1160,
+      "y": 0,
+      "w": 1080,
+      "h": 680,
+      "title": "Recover audio",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LightEditor.dc.html",
+      "x": 1160,
+      "y": 1180,
+      "w": 1080,
+      "h": 680,
+      "title": "Recover audio, light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Library.dc.html",
+      "x": 2320,
+      "y": 0,
+      "w": 1080,
+      "h": 760,
+      "title": "Library",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LightLibrary.dc.html",
+      "x": 2320,
+      "y": 1180,
+      "w": 1080,
+      "h": 760,
+      "title": "Library, light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Settings.dc.html",
+      "x": 3480,
+      "y": 0,
+      "w": 1080,
+      "h": 840,
+      "title": "Settings",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LightSettings.dc.html",
+      "x": 3480,
+      "y": 1180,
+      "w": 1080,
+      "h": 840,
+      "title": "Settings, light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Paused.dc.html",
+      "x": 0,
+      "y": 2360,
+      "w": 1080,
+      "h": 700,
+      "title": "Paused",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Unavailable.dc.html",
+      "x": 1160,
+      "y": 2360,
+      "w": 1080,
+      "h": 700,
+      "title": "Device unavailable",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SaveDialog.dc.html",
+      "x": 2320,
+      "y": 2360,
+      "w": 460,
+      "h": 627,
+      "title": "Save and export",
+      "is_interactive": true
+    },
+    {
+      "file": "Tray.dc.html",
+      "x": 2860,
+      "y": 2360,
+      "w": 340,
+      "h": 336,
+      "title": "Tray panel",
+      "is_interactive": true
+    },
+    {
+      "file": "Notifications.dc.html",
+      "x": 3280,
+      "y": 2360,
+      "w": 400,
+      "h": 372,
+      "title": "Notifications",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "dark",
+      "x": 0,
+      "y": -240,
+      "w": 240,
+      "maxW": 2400,
+      "text": "Dark theme",
+      "kind": "title1"
+    },
+    {
+      "id": "light",
+      "x": 0,
+      "y": 940,
+      "w": 240,
+      "maxW": 2400,
+      "text": "Light theme",
+      "kind": "title1"
+    },
+    {
+      "id": "states",
+      "x": 0,
+      "y": 2120,
+      "w": 240,
+      "maxW": 2400,
+      "text": "States and small windows",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

@@ -1,0 +1,10 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.wav
+design/*.zip
+design/**/_runtime/
+TestResults/
+design/earlier-repo-media/

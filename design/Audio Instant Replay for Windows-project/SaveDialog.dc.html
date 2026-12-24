@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Save clip</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<form onSubmit="{{stop}}" aria-label="Save clip" style="--bg: {{t.bg}}; --panel: {{t.panel}}; --raise: {{t.raise}}; --line: {{t.line}}; --text: {{t.text}}; --sub: {{t.sub}}; --acc: {{t.acc}}; --on: {{t.on}}; --sys: {{t.sys}}; --warn: {{t.warn}}; --danger: {{t.danger}}; color-scheme: {{t.scheme}}; box-sizing: border-box; width: 100%; max-width: 460px; padding: 24px; display: flex; flex-direction: column; gap: 18px; background: var(--panel); color: var(--text); font-family: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', 'Open Sans', sans-serif; font-size: 14px; line-height: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><h1 style="margin: 0; font-family: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', 'Open Sans', sans-serif; font-weight: 600; font-size: 20px; line-height: 28px">{{heading}}</h1><span style="color: var(--sub)">{{length}}</span></div>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="color: var(--sub); font-size: 13px">Filename</span><input type="text" value="{{file}}" onChange="{{setFile}}" style="width: 100%; box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit"></label>
+<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; margin-bottom: 4px; color: var(--sub); font-size: 13px">Tracks</legend>
+<sc-for list="{{tracks}}" as="r" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer"><input type="radio" name="tracks" checked="{{r.on}}" onChange="{{r.pick}}" style="width: 18px; height: 18px; margin: 0; accent-color: var(--acc)"><span style="flex: 1">{{r.label}}</span><span style="color: var(--sub); font-variant-numeric: tabular-nums">{{r.size}}</span></label></sc-for>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="color: var(--sub); font-size: 13px">Format</span><div><div role="group" aria-label="Format" style="display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg)"><sc-for list="{{formats}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 5px; background: {{o.bg}}; color: {{o.fg}}; font: inherit; font-weight: 600; cursor: pointer">{{o.label}}</button></sc-for></div></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="color: var(--sub); font-size: 13px">Quality</span><select value="{{quality}}" onChange="{{setQuality}}" style="width: 100%; box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit"><sc-for list="{{qualities}}" as="q" hint-placeholder-count="2"><option value="{{q}}">{{q}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="color: var(--sub); font-size: 13px">Sample rate</span><select value="{{rate}}" onChange="{{setRate}}" style="width: 100%; box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit"><sc-for list="{{rates}}" as="q" hint-placeholder-count="2"><option value="{{q}}">{{q}}</option></sc-for></select></label>
+</div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="flex: 1; min-width: 0"><div style="color: var(--sub); font-size: 13px">Folder</div><div>Music › Earlier</div></div><button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Change</button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line)"><span aria-live="polite" style="color: var(--sub)">{{total}}</span><div style="display: flex; gap: 8px"><button type="button" onClick="{{close}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">{{cancel}}</button><button type="button" onClick="{{save}}" style="display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--acc); color: var(--on); font: inherit; font-weight: 600; cursor: pointer">Save</button></div></div>
+</form>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light", "system"], "default": "dark"}, "heading": {"editor": null}, "clip": {"editor": null}, "seconds": {"editor": null}, "onClose": {"editor": null}, "$preview": {"width": 460, "height": 627}}'>
+const DARK = { scheme: 'dark', bg: '#1b1d21', panel: '#24272c', raise: '#2f3339', line: '#3b4048', text: '#f2f4f7', sub: '#aeb4bf', acc: '#5ea8ff', on: '#06182e', sys: '#c6d4e6', warn: '#f0b45a', danger: '#ff9a8f' };
+const LIGHT = { scheme: 'light', bg: '#f3f5f8', panel: '#ffffff', raise: '#e9edf2', line: '#d3dae3', text: '#14181f', sub: '#535c6a', acc: '#0a5fd1', on: '#ffffff', sys: '#27446e', warn: '#8a5200', danger: '#b3261e' };
+const themeOf = (v) => v === 'light' || (v === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches) ? LIGHT : DARK;
+const linksOf = (t) => t === LIGHT ? { home: 'LightDashboard.dc.html', editor: 'LightEditor.dc.html', library: 'LightLibrary.dc.html', settings: 'LightSettings.dc.html' } : { home: 'Main.dc.html', editor: 'Editor.dc.html', library: 'Library.dc.html', settings: 'Settings.dc.html' };
+const rnd = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+const noise = (x, k) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return rnd(i, k) * (1 - u) + rnd(i + 1, k) * u; };
+const env = (track, t) => {
+  if (track === 'mic') { const g = Math.max(0, Math.min(1, (noise(t / 2.6, 1) - 0.4) * 7)); return 0.015 + g * (0.12 + 0.8 * noise(t * 4.2, 2) * (0.45 + 0.55 * noise(t * 12, 3))); }
+  const q = Math.max(0, Math.min(1, (noise(t / 17, 4) - 0.18) * 9)), b = ((t % 0.5) + 0.5) % 0.5;
+  return 0.01 + q * (0.2 + 0.25 * noise(t / 5, 5) + 0.3 * Math.exp(-b * 9) + 0.16 * noise(t * 13, 6));
+};
+const wave = (track, t0, dt, n) => { let d = ''; for (let i = 0; i < n; i++) { const h = Math.max(1, Math.min(1, env(track, t0 + i * dt)) * 46); d += 'M' + (i + 0.18) + ' ' + (50 - h).toFixed(1) + 'h.64v' + (2 * h).toFixed(1) + 'h-.64z'; } return d; };
+const PLAY = 'M3 1.500v11l9.500-5.500z', PAUSE = 'M2.500 1.500h3v11h-3zM8.500 1.500h3v11h-3z';
+const clock = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); };
+const segOf = (t, list, cur, set) => list.map((l) => ({ label: l, on: l === cur, pick: () => set(l), bg: l === cur ? t.acc : 'transparent', fg: l === cur ? t.on : t.sub }));
+const mb = (b) => b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : b >= 1e7 ? Math.round(b / 1e6) + ' MB' : (b / 1e6).toFixed(1) + ' MB';
+
+class Component extends DCLogic {
+  state = { file: null, track: 'Microphone and system audio, combined', format: 'FLAC', quality: '16-bit', rate: '48 kHz', saved: false };
+  renderVals() {
+    const t = themeOf(this.props.theme ?? 'dark'), S = this.state, sec = Number(this.props.seconds ?? 20), set = (o) => this.setState({ ...o, saved: false });
+    const Q = { WAV: ['16-bit', '24-bit', '32-bit float'], FLAC: ['16-bit', '24-bit'], MP3: ['128 kbps', '192 kbps', '256 kbps', '320 kbps'] };
+    const R = S.format === 'MP3' ? ['44.1 kHz', '48 kHz'] : ['44.1 kHz', '48 kHz', '96 kHz'];
+    const T = [['Microphone and system audio, combined', 2, 1], ['Microphone only', 1, 1], ['System audio only', 2, 1], ['Both, as separate files', 3, 2]];
+    const size = (x) => S.format === 'MP3' ? sec * parseInt(S.quality) * 125 * x[2] : sec * parseFloat(S.rate) * 1000 * parseInt(S.quality) / 8 * x[1] * (S.format === 'FLAC' ? 0.55 : 1);
+    const about = (b) => (S.format === 'FLAC' ? 'about ' : '') + mb(b);
+    return { t, heading: this.props.heading ?? 'Save clip', length: clock(sec) + ' long', file: S.file ?? this.props.clip ?? 'Replay 2026-12-24 21.14', setFile: (e) => set({ file: e.target.value }),
+      tracks: T.map((x) => ({ label: x[0], on: S.track === x[0], size: mb(size(x)), pick: () => set({ track: x[0] }) })),
+      formats: segOf(t, ['WAV', 'FLAC', 'MP3'], S.format, (f) => set({ format: f, quality: f === 'MP3' ? '192 kbps' : '16-bit', rate: '48 kHz' })),
+      qualities: Q[S.format], quality: S.quality, setQuality: (e) => set({ quality: e.target.value }), rates: R, rate: S.rate, setRate: (e) => set({ rate: e.target.value }),
+      total: S.saved ? 'Saved to Music › Earlier' : 'File size: ' + about(size(T.find((x) => x[0] === S.track))),
+      cancel: S.saved ? 'Close' : 'Cancel', close: () => { this.setState({ saved: false }); if (this.props.onClose) this.props.onClose(); }, save: () => this.setState({ saved: true }), stop: (e) => e.preventDefault() };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --panel: {{t.panel}}; --raise: {{t.raise}}; --line: {{t.line}}; --text: {{t.text}}; --sub: {{t.sub}}; --acc: {{t.acc}}; --on: {{t.on}}; --sys: {{t.sys}}; --warn: {{t.warn}}; --danger: {{t.danger}}; color-scheme: {{t.scheme}}; position: relative; box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', 'Open Sans', sans-serif; font-size: 14px; line-height: 20px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 48px; padding-left: 16px">
+<div style="display: flex; align-items: center; gap: 10px; flex: 1 1 150px">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8v4M7 4.500v11M11 7v6"></path><path d="M16 3v14" stroke="var(--text)"></path></svg>
+<span style="font-size: 13px; font-weight: 600">Earlier</span>
+</div>
+<nav aria-label="Main" style="display: flex; gap: 4px">
+<a href="{{href.home}}" style="display: flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 6px; color: var(--sub); text-decoration: none">Listen</a>
+<a href="{{href.library}}" aria-current="page" style="display: flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 6px; background: var(--raise); color: var(--text); font-weight: 600; text-decoration: none">Library</a>
+<a href="{{href.settings}}" style="display: flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 6px; color: var(--sub); text-decoration: none">Settings</a>
+</nav>
+<div style="display: flex; justify-content: flex-end; flex: 1 1 150px">
+<button type="button" aria-label="Minimize to tray" style="width: 46px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--text)"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 6h10"></path></svg></button>
+<button type="button" aria-label="Maximize" style="width: 46px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--text)"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" fill="none" aria-hidden="true"><rect x="1.500" y="1.500" width="9" height="9" rx="1.500"></rect></svg></button>
+<button type="button" aria-label="Close" style="width: 46px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--text)"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"></path></svg></button>
+</div>
+</header>
+<main style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 12px 24px 24px">
+<section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div><h1 style="margin: 0; font-family: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', 'Open Sans', sans-serif; font-weight: 600; font-size: 28px; line-height: 36px">Library</h1><p style="margin: 0; color: var(--sub)">{{summary}}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><input type="search" aria-label="Search clips" placeholder="Search by filename" value="{{query}}" onChange="{{setQuery}}" style="width: 240px; box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit"><select aria-label="Sort clips" value="{{sort}}" onChange="{{setSort}}" style="box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit"><sc-for list="{{sorts}}" as="o" hint-placeholder-count="5"><option value="{{o}}">{{o}}</option></sc-for></select></div>
+</section>
+<div style="flex: 1; overflow-x: auto">
+<table class="clips" style="width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; text-align: left">
+<thead><tr><th scope="col" style="width: 33%; padding: 6px 10px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--sub)">Filename</th><th scope="col" style="width: 18%; padding: 6px 10px; font-size: 12px; font-weight: 400; color: var(--sub)">Waveform</th><th scope="col" style="width: 16%; padding: 6px 10px; font-size: 12px; font-weight: 400; color: var(--sub)">Tracks</th><th scope="col" style="width: 17%; padding: 6px 10px; font-size: 12px; font-weight: 400; color: var(--sub)">Created</th><th scope="col" style="width: 8%; padding: 6px 10px; font-size: 12px; font-weight: 400; text-align: right; color: var(--sub)">Length</th><th scope="col" style="width: 8%; padding: 6px 10px; font-size: 12px; font-weight: 400; text-align: right; color: var(--sub)">Size</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="c" hint-placeholder-count="8"><tr style="background: {{c.bg}}">
+<th scope="row" style="padding: 5px 10px; border-top: 1px solid var(--line); font-weight: 400"><div style="display: flex; align-items: center; gap: 12px"><button type="button" aria-label="{{c.playLabel}}" onClick="{{c.play}}" style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 6px; background: {{c.playBg}}; color: {{c.playFg}}; cursor: pointer"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="{{c.icon}}"></path></svg></button><button type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="flex: 1; min-width: 0; height: 36px; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-weight: {{c.weight}}; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer">{{c.file}}</button></div></th>
+<td style="padding: 5px 10px; border-top: 1px solid var(--line)"><svg aria-hidden="true" width="100%" height="26" viewBox="0 0 60 100" preserveAspectRatio="none" style="display: block"><path d="{{c.path}}" fill="{{c.color}}"></path></svg></td>
+<td style="padding: 5px 10px; border-top: 1px solid var(--line); color: var(--sub)">{{c.tracks}}</td>
+<td style="padding: 5px 10px; border-top: 1px solid var(--line); color: var(--sub); white-space: nowrap">{{c.when}}</td>
+<td style="padding: 5px 10px; border-top: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums">{{c.length}}</td>
+<td style="padding: 5px 10px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; color: var(--sub); font-variant-numeric: tabular-nums">{{c.size}}</td>
+</tr></sc-for>
+</tbody></table>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 40px 0; text-align: center; color: var(--sub)">{{noneText}}</p></sc-if>
+</div>
+<sc-if value="{{notice}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 4px 4px 4px 16px; border-radius: 8px; background: var(--raise)"><span>{{notice}}</span><sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{undo}}" style="height: 32px; padding: 0 14px; border: 0; background: transparent; color: var(--acc); font: inherit; font-weight: 600; cursor: pointer">Undo</button></sc-if></div></sc-if>
+<sc-if value="{{cur}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Selected clip" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<button type="button" aria-label="{{cur.playLabel}}" onClick="{{cur.play}}" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--text); color: var(--bg); cursor: pointer"><svg width="16" height="16" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="{{cur.icon}}"></path></svg></button>
+<div style="flex: 1 1 200px; min-width: 0">
+<sc-if value="{{renaming}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px"><input type="text" aria-label="New filename" value="{{draft}}" onChange="{{setDraft}}" onKeyDown="{{draftKey}}" style="flex: 1; min-width: 0; box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit"><button type="button" onClick="{{applyRename}}" style="display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--acc); color: var(--on); font: inherit; font-weight: 600; cursor: pointer">Rename</button></div></sc-if>
+<sc-if value="{{showing}}" hint-placeholder-val="{{ true }}"><div style="font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{cur.file}}</div></sc-if>
+<div style="color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums">{{curTime}}</div></div>
+<div style="flex: 999 1 320px; min-width: 0; position: relative; height: 48px"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 180 100" preserveAspectRatio="none" style="display: block"><path d="{{cur.bigPath}}" fill="{{cur.color}}"></path></svg><div style="position: absolute; top: 0; bottom: 0; left: {{progress}}%; width: 2px; background: var(--text)"></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{startRename}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Rename</button><a href="{{href.editor}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Trim</a><button type="button" onClick="{{openDialog}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Export</button><button type="button" onClick="{{locate}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Open file location</button><button type="button" onClick="{{del}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; margin-left: auto; color: var(--danger)">Delete</button>
+</div>
+</section></sc-if>
+</main>
+<sc-if value="{{dialog}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 5; display: grid; justify-items: center; align-items: center; padding: 12px 16px; background: rgba(8, 11, 16, 0.6)"><div role="dialog" aria-modal="true" aria-label="Save clip" style="width: 100%; max-width: 460px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4)"><dc-import name="SaveDialog" theme="{{theme}}" heading="{{dialogHeading}}" clip="{{dialogClip}}" seconds="{{dialogSeconds}}" on-close="{{closeDialog}}" hint-size="100%,600px"></dc-import></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light", "system"], "default": "dark"}, "$preview": {"width": 1080, "height": 760}}'>
+const DARK = { scheme: 'dark', bg: '#1b1d21', panel: '#24272c', raise: '#2f3339', line: '#3b4048', text: '#f2f4f7', sub: '#aeb4bf', acc: '#5ea8ff', on: '#06182e', sys: '#c6d4e6', warn: '#f0b45a', danger: '#ff9a8f' };
+const LIGHT = { scheme: 'light', bg: '#f3f5f8', panel: '#ffffff', raise: '#e9edf2', line: '#d3dae3', text: '#14181f', sub: '#535c6a', acc: '#0a5fd1', on: '#ffffff', sys: '#27446e', warn: '#8a5200', danger: '#b3261e' };
+const themeOf = (v) => v === 'light' || (v === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches) ? LIGHT : DARK;
+const linksOf = (t) => t === LIGHT ? { home: 'LightDashboard.dc.html', editor: 'LightEditor.dc.html', library: 'LightLibrary.dc.html', settings: 'LightSettings.dc.html' } : { home: 'Main.dc.html', editor: 'Editor.dc.html', library: 'Library.dc.html', settings: 'Settings.dc.html' };
+const rnd = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+const noise = (x, k) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return rnd(i, k) * (1 - u) + rnd(i + 1, k) * u; };
+const env = (track, t) => {
+  if (track === 'mic') { const g = Math.max(0, Math.min(1, (noise(t / 2.6, 1) - 0.4) * 7)); return 0.015 + g * (0.12 + 0.8 * noise(t * 4.2, 2) * (0.45 + 0.55 * noise(t * 12, 3))); }
+  const q = Math.max(0, Math.min(1, (noise(t / 17, 4) - 0.18) * 9)), b = ((t % 0.5) + 0.5) % 0.5;
+  return 0.01 + q * (0.2 + 0.25 * noise(t / 5, 5) + 0.3 * Math.exp(-b * 9) + 0.16 * noise(t * 13, 6));
+};
+const wave = (track, t0, dt, n) => { let d = ''; for (let i = 0; i < n; i++) { const h = Math.max(1, Math.min(1, env(track, t0 + i * dt)) * 46); d += 'M' + (i + 0.18) + ' ' + (50 - h).toFixed(1) + 'h.64v' + (2 * h).toFixed(1) + 'h-.64z'; } return d; };
+const PLAY = 'M3 1.500v11l9.500-5.500z', PAUSE = 'M2.500 1.500h3v11h-3zM8.500 1.500h3v11h-3z';
+const clock = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); };
+const segOf = (t, list, cur, set) => list.map((l) => ({ label: l, on: l === cur, pick: () => set(l), bg: l === cur ? t.acc : 'transparent', fg: l === cur ? t.on : t.sub }));
+const mb = (b) => b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : b >= 1e7 ? Math.round(b / 1e6) + ' MB' : (b / 1e6).toFixed(1) + ' MB';
+
+const CLIPS = [
+  [1, 'Boss fight callout', 'flac', 42, '24 Dec 2026, 20:31', 40, 'Mic + system'], [2, 'Guitar idea in D minor', 'wav', 78, '24 Dec 2026, 17:05', 300, 'Mic'],
+  [3, 'Client call, pricing part', 'mp3', 206, '23 Dec 2026, 11:48', 700, 'Mic + system'], [4, 'Radio song to look up', 'mp3', 31, '22 Dec 2026, 22:16', 95, 'System'],
+  [5, 'Replay 2026-12-21 19.40', 'flac', 300, '21 Dec 2026, 19:40', 520, 'Mic + system'], [6, 'Podcast blooper', 'wav', 17, '19 Dec 2026, 15:22', 610, 'Mic'], [7, 'Strange fan noise', 'flac', 64, '18 Dec 2026, 09:03', 810, 'Mic']
+].map((c, i) => ({ id: c[0], title: c[1], ext: c[2], sec: c[3], when: c[4], seed: c[5], tracks: c[6], age: i }));
+const sizeOf = (c) => c.ext === 'mp3' ? c.sec * 24000 : c.sec * 96000 * (c.tracks === 'Mic' ? 1 : 2) * (c.ext === 'flac' ? 0.55 : 1);
+class Component extends DCLogic {
+  state = { q: '', sort: 'Newest first', sel: 1, playing: null, p: 17, gone: [], names: {}, draft: null, notice: '', undo: null, dialog: false };
+  componentWillUnmount() { clearInterval(this.timer); }
+  play(c) {
+    clearInterval(this.timer);
+    if (this.state.playing === c.id) return this.setState({ playing: null });
+    this.setState((s) => ({ playing: c.id, sel: c.id, draft: null, p: s.sel === c.id && s.p < c.sec ? s.p : 0 }));
+    this.timer = setInterval(() => this.setState((s) => { if (s.p + 0.1 >= c.sec) { clearInterval(this.timer); return { p: 0, playing: null }; } return { p: s.p + 0.1 }; }), 100);
+  }
+  renderVals() {
+    const S = this.state, t = themeOf(this.props.theme ?? 'dark'), have = CLIPS.filter((c) => !S.gone.includes(c.id)).map((c) => ({ ...c, title: S.names[c.id] ?? c.title }));
+    const by = { 'Newest first': (a, b) => a.age - b.age, 'Oldest first': (a, b) => b.age - a.age, 'Longest first': (a, b) => b.sec - a.sec, 'Shortest first': (a, b) => a.sec - b.sec, 'Filename, A to Z': (a, b) => a.title.localeCompare(b.title) };
+    const deco = (c) => { const p = S.playing === c.id, s = S.sel === c.id; return { ...c, file: c.title + '.' + c.ext, sel: s, weight: s ? 600 : 400, bg: s ? t.raise : 'transparent', length: clock(c.sec), size: mb(sizeOf(c)), color: c.tracks === 'System' ? t.sys : t.acc, path: wave(c.tracks === 'System' ? 'sys' : 'mic', c.seed, 0.7, 60), bigPath: s ? wave(c.tracks === 'System' ? 'sys' : 'mic', c.seed, 42 / 180, 180) : '', icon: p ? PAUSE : PLAY, playLabel: (p ? 'Pause ' : 'Play ') + c.title, playBg: p ? t.acc : s ? t.panel : t.raise, playFg: p ? t.on : t.text, play: () => this.play(c), pick: () => { if (!s) { clearInterval(this.timer); this.setState({ sel: c.id, playing: null, p: 0, draft: null }); } } }; };
+    const all = have.map(deco), rows = all.filter((c) => c.file.toLowerCase().includes(S.q.trim().toLowerCase())).sort(by[S.sort]), cur = all.find((c) => c.id === S.sel);
+    const rename = () => { const v = (S.draft ?? '').trim(); this.setState(v ? { names: { ...S.names, [cur.id]: v }, draft: null } : { draft: null }); };
+    return { t, theme: this.props.theme ?? 'dark', href: linksOf(t), rows, cur, none: rows.length === 0, noneText: have.length ? 'No clips match “' + S.q + '”.' : 'No clips yet. Save a replay and it appears here.',
+      summary: have.length + (have.length === 1 ? ' clip, ' : ' clips, ') + mb(have.reduce((n, c) => n + sizeOf(c), 0)) + ' in Music › Earlier', query: S.q, setQuery: (e) => this.setState({ q: e.target.value }), sort: S.sort, sorts: Object.keys(by), setSort: (e) => this.setState({ sort: e.target.value }),
+      renaming: S.draft !== null, showing: S.draft === null, draft: S.draft ?? '', setDraft: (e) => this.setState({ draft: e.target.value }), draftKey: (e) => { if (e.key === 'Enter') rename(); if (e.key === 'Escape') this.setState({ draft: null }); }, startRename: () => this.setState({ draft: cur.title }), applyRename: rename,
+      curTime: cur ? clock(S.p) + ' / ' + cur.length : '', progress: cur ? S.p / cur.sec * 100 : 0,
+      locate: () => this.setState({ notice: 'Opened Music › Earlier in File Explorer.', undo: null }), notice: S.notice, canUndo: S.undo !== null,
+      del: () => { clearInterval(this.timer); this.setState({ gone: [...S.gone, cur.id], sel: null, playing: null, draft: null, notice: cur.file + ' moved to the Recycle Bin.', undo: cur.id }); }, undo: () => this.setState({ gone: S.gone.filter((x) => x !== S.undo), sel: S.undo, p: 0, undo: null, notice: '' }),
+      dialog: S.dialog, openDialog: () => this.setState({ dialog: true }), closeDialog: () => this.setState({ dialog: false }), dialogHeading: 'Export clip', dialogClip: cur ? cur.title : '', dialogSeconds: cur ? cur.sec : 0 };
+  }
+}
+</script>
+</body>
+</html>

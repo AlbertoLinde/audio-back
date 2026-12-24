@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AudioBack.App/AudioBack.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/AudioBack.Cli/AudioBack.Cli.csproj" />
+    <Project Path="src/AudioBack.Core/AudioBack.Core.csproj" />
+    <Project Path="src/AudioBack.Windows/AudioBack.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AudioBack.Core.Tests/AudioBack.Core.Tests.csproj" />
+    <Project Path="tests/AudioBack.Integration.Tests/AudioBack.Integration.Tests.csproj" />
+  </Folder>
+</Solution>

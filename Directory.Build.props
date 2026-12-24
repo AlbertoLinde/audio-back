@@ -1,0 +1,18 @@
+<Project>
+  <!-- Single authoritative location for product identity. Rename the product here. -->
+  <PropertyGroup>
+    <Product>Audio Back</Product>
+    <Company>Audio Back contributors</Company>
+    <Version>0.1.0</Version>
+    <Copyright>Copyright (c) 2026 Audio Back contributors. MIT License.</Copyright>
+    <RepositoryUrl>https://github.com/AlbertoLinde/audio-back</RepositoryUrl>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

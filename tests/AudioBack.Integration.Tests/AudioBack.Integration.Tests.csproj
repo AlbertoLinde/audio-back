@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="..\..\src\AudioBack.Core\AudioBack.Core.csproj" />
+    <ProjectReference Include="..\..\src\AudioBack.Windows\AudioBack.Windows.csproj" />
+  </ItemGroup>
+</Project>

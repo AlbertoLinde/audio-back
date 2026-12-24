@@ -1,0 +1,87 @@
+<UserControl x:Class="AudioBack.App.Views.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="24,12,24,24" Spacing="16">
+            <TextBlock x:Uid="SettingsHeading" FontSize="28" LineHeight="36" FontWeight="SemiBold" />
+
+            <Border BorderBrush="{ThemeResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Uid="BufferHeading" FontWeight="SemiBold" />
+                    <VariableSizedWrapGrid x:Name="Lengths" Orientation="Horizontal" ItemWidth="120" ItemHeight="44" />
+                    <NumberBox x:Uid="CustomMinutes" x:Name="Custom" Minimum="0.25" Maximum="120" Value="45" Width="280"
+                               HorizontalAlignment="Left" Visibility="Collapsed" ValueChanged="OnCustomChanged" />
+                    <Border Background="{ThemeResource PanelBrush}" BorderBrush="{ThemeResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="16,12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="Estimate" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock x:Name="Compare" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button Grid.Column="1" x:Uid="ClearButton" Click="OnClear" />
+                            <Button Grid.Column="2" x:Uid="ApplyButton" x:Name="Apply" Click="OnApply" Style="{ThemeResource AccentButtonStyle}" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{ThemeResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Uid="ShortcutHeading" FontWeight="SemiBold" />
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Uid="ShortcutLabel" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Name="ShortcutText" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        <Button Grid.Column="2" x:Name="ChangeShortcut" Click="OnChangeShortcut" />
+                    </Grid>
+                    <TextBlock x:Uid="ShortcutHint" Foreground="{ThemeResource SubBrush}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="ShortcutError" Foreground="{ThemeResource WarnBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{ThemeResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0">
+                <StackPanel Spacing="10">
+                    <TextBlock x:Uid="FilesHeading" FontWeight="SemiBold" />
+                    <ComboBox x:Uid="TracksBox" x:Name="Tracks" Width="240" SelectionChanged="OnTracksChanged">
+                        <ComboBoxItem x:Uid="TracksCombined" />
+                        <ComboBoxItem x:Uid="TracksMic" />
+                        <ComboBoxItem x:Uid="TracksSystem" />
+                        <ComboBoxItem x:Uid="TracksSeparate" />
+                    </ComboBox>
+                    <TextBlock x:Uid="FormatNote" Foreground="{ThemeResource SubBrush}" />
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock x:Uid="FolderLabel" Foreground="{ThemeResource SubBrush}" />
+                            <TextBlock x:Name="Folder" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button Grid.Column="1" x:Uid="FolderButton" Click="OnChangeFolder" VerticalAlignment="Bottom" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{ThemeResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Uid="WindowHeading" FontWeight="SemiBold" />
+                    <ComboBox x:Uid="ThemeBox" x:Name="Theme" Width="240" SelectionChanged="OnThemeChanged">
+                        <ComboBoxItem x:Uid="ThemeSystem" />
+                        <ComboBoxItem x:Uid="ThemeLight" />
+                        <ComboBoxItem x:Uid="ThemeDark" />
+                    </ComboBox>
+                    <ToggleSwitch x:Uid="TraySwitch" x:Name="TraySwitch" Toggled="OnTrayToggled" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
