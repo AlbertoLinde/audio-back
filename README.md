@@ -28,13 +28,14 @@ fully local.
 - Save as MP3 (128 to 320 kbps), FLAC or WAV: combined, one track, or separate files
 - Live waveforms and levels, tray icon, single instance
 - Light and dark themes that follow Windows
+- Optional start with Windows, listening from the tray
 
 ## Planned
 
 - Editor with trimming, plus volume and mute for each track
 - 24-bit and float WAV, other sample rates
 - Library with search, sorting and playback
-- Notifications with actions, start with Windows, accessibility pass
+- Notifications with actions, accessibility pass
 - Signed releases
 
 ## Privacy
@@ -71,6 +72,19 @@ where you live.
 Get `AudioBack-Setup-x64.exe` or the portable ZIP from
 [Releases](https://github.com/AlbertoLinde/audio-back/releases). They are **not signed
 yet**, so SmartScreen warns on first run.
+
+## Code signing policy
+
+Releases are **not signed yet**: the project is applying to the SignPath Foundation
+program. Once accepted: Free code signing provided by
+[SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+- Committer and reviewer: [@AlbertoLinde](https://github.com/AlbertoLinde)
+- Approver: [@AlbertoLinde](https://github.com/AlbertoLinde)
+- [Privacy policy](PRIVACY.md): this program will not transfer any information to other
+  networked systems unless specifically requested by the user or the person installing
+  or operating it.
 
 ## Build and run
 

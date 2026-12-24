@@ -8,4 +8,11 @@ protected your PC". Choose *More info > Run anyway* only if you downloaded the f
 this page. You can check it against `SHA256SUMS.txt` with `Get-FileHash <file>`.
 
 Works: microphone and system audio capture, rolling buffer, global shortcut, MP3, FLAC
-and WAV. Not yet: editor, library, start with Windows.
+and WAV, start with Windows. Not yet: editor, library.
+
+## Code signing policy
+
+See the [code signing policy](https://github.com/AlbertoLinde/audio-back#code-signing-policy)
+and [privacy policy](https://github.com/AlbertoLinde/audio-back/blob/main/PRIVACY.md).
+The project is applying for free code signing by SignPath.io with a certificate by
+SignPath Foundation.
